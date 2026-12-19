@@ -49,7 +49,7 @@ class FinalUpdateController extends Controller
                 $res = $zip->open(base_path('public/' . $path));
 
                 if ($res === true) {
-                    $res = $zip->extractTo(base_path());
+                    $res = \App\Utility\ZipUtility::safeExtract($zip, base_path());
                     $zip->close();
                 } else {
                     flash(translate('Could not open the updates zip file.'))->error();

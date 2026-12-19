@@ -1509,9 +1509,10 @@ if (!function_exists('getFileBaseURL')) {
             return env(Str::upper(env('FILESYSTEM_DRIVER')) . '_URL') . '/';
         }
 
-        // Local files live below public/, while this application's web root is
-        // the project root (see nginx/default.conf).
-        return rtrim(getBaseURL(), '/') . '/public/';
+        // Use the same public/ prefix decision as my_asset()/static_asset().
+        // Hard-coding '/public/' broke uploader thumbnails on servers that
+        // serve files at /uploads/... (production returns 404 for /public/uploads).
+        return rtrim(getBaseURL(), '/') . '/' . asset_path('');
     }
 }
 

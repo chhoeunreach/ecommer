@@ -126,7 +126,7 @@ class InstallController extends Controller
         if (file_exists($uploads_zip)) {
             $zip = new ZipArchive;
             $zip->open($uploads_zip);
-            $zip->extractTo('public/uploads/all/');
+            \App\Utility\ZipUtility::safeExtract($zip, 'public/uploads/all/', true);
         }
         flash(translate('Demo data uploaded successfully'))->success();
         return redirect('step5');

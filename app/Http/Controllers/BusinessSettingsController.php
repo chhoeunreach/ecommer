@@ -716,7 +716,7 @@ class BusinessSettingsController extends Controller
         // extract images
         $zip = new ZipArchive;
         $zip->open(base_path('public/uploads.zip'));
-        $zip->extractTo('public/uploads/all/');
+        \App\Utility\ZipUtility::safeExtract($zip, 'public/uploads/all/', true);
         flash(translate('Demo data uploaded successfully'))->success();
         return redirect()->back();
     }

@@ -4109,3 +4109,246 @@
         color: #f4cd42 !important;
     }
 }
+
+/* Liquid glass bottom tab bar (iOS-style). Kept last so it wins over the
+   earlier mobile nav layers above. */
+@media (max-width: 767px) {
+    nav.ky-mobile-bottom-nav {
+        right: 14px;
+        bottom: calc(10px + env(safe-area-inset-bottom));
+        left: 14px;
+        min-height: 64px;
+        padding: 6px;
+        gap: 2px;
+        overflow: hidden;
+        isolation: isolate;
+        border: 1px solid rgba(255, 255, 255, .55);
+        border-radius: 999px;
+        background:
+            linear-gradient(180deg, rgba(255, 255, 255, .62) 0%, rgba(255, 255, 255, .34) 100%);
+        -webkit-backdrop-filter: blur(22px) saturate(185%) brightness(1.04);
+        backdrop-filter: blur(22px) saturate(185%) brightness(1.04);
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, .95),
+            inset 0 -1px 0 rgba(255, 255, 255, .35),
+            inset 0 0 0 .5px rgba(255, 255, 255, .45),
+            0 12px 32px rgba(16, 24, 40, .16),
+            0 2px 8px rgba(16, 24, 40, .08);
+    }
+
+    /* Specular sheen across the top edge of the glass. */
+    nav.ky-mobile-bottom-nav::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: 0 0 45% 0;
+        border-radius: inherit;
+        background: linear-gradient(180deg, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0));
+        pointer-events: none;
+    }
+
+    nav.ky-mobile-bottom-nav .ky-mobile-nav-item {
+        position: relative;
+        min-height: 52px;
+        gap: 2px;
+        border-radius: 999px;
+        background: transparent;
+        color: rgba(60, 60, 67, .72) !important;
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: -.01em;
+        text-decoration: none;
+        -webkit-tap-highlight-color: transparent;
+        transition:
+            transform .35s cubic-bezier(.34, 1.56, .64, 1),
+            background-color .25s ease,
+            color .25s ease,
+            box-shadow .25s ease;
+    }
+
+    nav.ky-mobile-bottom-nav .ky-mobile-nav-item > i,
+    nav.ky-mobile-bottom-nav .ky-mobile-nav-icon-wrap > i {
+        font-size: 23px;
+    }
+
+    nav.ky-mobile-bottom-nav .ky-mobile-nav-item:active {
+        transform: scale(.92);
+    }
+
+    /* Active tab: a brighter glass lens with the brand tint on icon + label. */
+    nav.ky-mobile-bottom-nav .ky-mobile-nav-item.active {
+        background: rgba(255, 255, 255, .7);
+        color: #35051e !important;
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 1),
+            inset 0 -1px 1px rgba(53, 5, 30, .06),
+            0 4px 14px rgba(53, 5, 30, .14);
+    }
+
+    nav.ky-mobile-bottom-nav .ky-mobile-nav-item.active > i,
+    nav.ky-mobile-bottom-nav .ky-mobile-nav-item.active .ky-mobile-nav-icon-wrap > i {
+        transform: translateY(-1px);
+    }
+
+    nav.ky-mobile-bottom-nav .ky-mobile-nav-badge {
+        border-color: rgba(255, 255, 255, .9);
+        background: #35051e;
+        color: #f4cd42;
+    }
+
+    /* Keep the cookie bar and back-to-top above the floating glass bar. */
+    body.aiz-page-kneayerng_v1 .aiz-custom-alert {
+        bottom: calc(86px + env(safe-area-inset-bottom)) !important;
+    }
+
+    body.aiz-page-kneayerng_v1 #backToTop {
+        bottom: calc(90px + env(safe-area-inset-bottom)) !important;
+    }
+}
+
+/* No backdrop blur support, or the user asked for less transparency:
+   fall back to a solid bar so labels stay readable. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    nav.ky-mobile-bottom-nav {
+        background: rgba(255, 255, 255, .96);
+    }
+}
+
+@media (max-width: 767px) and (prefers-reduced-transparency: reduce) {
+    nav.ky-mobile-bottom-nav {
+        background: #fff;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+}
+
+@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+    nav.ky-mobile-bottom-nav .ky-mobile-nav-item {
+        transition: none;
+    }
+}
+
+/* Liquid glass category pills, matching the bottom tab bar. */
+@media (max-width: 767px) {
+    nav.ky-mobile-category-pills {
+        gap: 8px;
+        padding-top: 3px;
+        padding-bottom: 8px;
+    }
+
+    nav.ky-mobile-category-pills .ky-mobile-category-pill {
+        position: relative;
+        min-height: 34px;
+        padding: 7px 15px;
+        overflow: hidden;
+        isolation: isolate;
+        border: 1px solid rgba(255, 255, 255, .7);
+        border-radius: 999px;
+        background: linear-gradient(180deg, rgba(246, 247, 250, .78) 0%, rgba(233, 236, 242, .58) 100%);
+        -webkit-backdrop-filter: blur(16px) saturate(180%);
+        backdrop-filter: blur(16px) saturate(180%);
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, .95),
+            inset 0 -1px 0 rgba(16, 24, 40, .04),
+            0 0 0 .5px rgba(16, 24, 40, .07),
+            0 3px 10px rgba(16, 24, 40, .06);
+        color: rgba(28, 28, 30, .82) !important;
+        font-size: 11.5px;
+        font-weight: 650;
+        letter-spacing: -.01em;
+        text-decoration: none;
+        -webkit-tap-highlight-color: transparent;
+        transition:
+            transform .35s cubic-bezier(.34, 1.56, .64, 1),
+            box-shadow .25s ease,
+            background .25s ease;
+    }
+
+    /* Top-edge sheen. */
+    nav.ky-mobile-category-pills .ky-mobile-category-pill::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: 0 0 50% 0;
+        border-radius: inherit;
+        background: linear-gradient(180deg, rgba(255, 255, 255, .7), rgba(255, 255, 255, 0));
+        pointer-events: none;
+    }
+
+    nav.ky-mobile-category-pills .ky-mobile-category-pill:active {
+        transform: scale(.94);
+    }
+
+    /* Active pill: burgundy tinted glass. */
+    nav.ky-mobile-category-pills .ky-mobile-category-pill.active {
+        border-color: rgba(255, 255, 255, .28);
+        background: linear-gradient(180deg, rgba(122, 38, 82, .92) 0%, rgba(53, 5, 30, .94) 100%);
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, .38),
+            inset 0 -1px 1px rgba(0, 0, 0, .18),
+            0 0 0 .5px rgba(53, 5, 30, .4),
+            0 6px 16px rgba(53, 5, 30, .26);
+        color: #fff !important;
+    }
+
+    nav.ky-mobile-category-pills .ky-mobile-category-pill.active::before {
+        background: linear-gradient(180deg, rgba(255, 255, 255, .3), rgba(255, 255, 255, 0));
+    }
+
+    nav.ky-mobile-category-pills .ky-mobile-category-pill.active i {
+        color: #f4cd42;
+    }
+}
+
+@media (max-width: 767px) and (prefers-reduced-transparency: reduce) {
+    nav.ky-mobile-category-pills .ky-mobile-category-pill {
+        background: #f2f4f7;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+
+    nav.ky-mobile-category-pills .ky-mobile-category-pill.active {
+        background: #35051e;
+    }
+}
+
+@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+    nav.ky-mobile-category-pills .ky-mobile-category-pill {
+        transition: none;
+    }
+}
+
+/* Pill colour refinement: crisp white glass, deep burgundy active. */
+@media (max-width: 767px) {
+    nav.ky-mobile-category-pills .ky-mobile-category-pill {
+        border-color: rgba(16, 24, 40, .06);
+        background: linear-gradient(180deg, rgba(255, 255, 255, .96) 0%, rgba(248, 249, 251, .9) 100%);
+        box-shadow:
+            inset 0 1px 0 #fff,
+            0 1px 2px rgba(16, 24, 40, .05),
+            0 4px 12px rgba(16, 24, 40, .05);
+        color: #1d1d1f !important;
+    }
+
+    nav.ky-mobile-category-pills .ky-mobile-category-pill::before {
+        background: linear-gradient(180deg, rgba(255, 255, 255, .9), rgba(255, 255, 255, 0));
+    }
+
+    nav.ky-mobile-category-pills .ky-mobile-category-pill.active {
+        border-color: rgba(53, 5, 30, .9);
+        background: linear-gradient(180deg, #4d0c2e 0%, #35051e 100%);
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, .22),
+            0 2px 4px rgba(53, 5, 30, .18),
+            0 8px 18px rgba(53, 5, 30, .22);
+        color: #fff !important;
+    }
+
+    nav.ky-mobile-category-pills .ky-mobile-category-pill.active::before {
+        background: linear-gradient(180deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0));
+    }
+
+    nav.ky-mobile-category-pills .ky-mobile-category-pill.active i {
+        color: #f4cd42;
+    }
+}

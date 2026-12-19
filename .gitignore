@@ -100,3 +100,5 @@ yarn-error.log*
 
 # Runtime data (uploads, logs) bind-mounted into containers — never commit
 /data/
+security_quarantine/
+docs/audit/

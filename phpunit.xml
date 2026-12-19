@@ -24,6 +24,9 @@
     </filter>
     <php>
         <env name="APP_ENV" value="testing"/>
+        <!-- Several tests use RefreshDatabase, which drops every table.
+             Never let them run against the development database. -->
+        <env name="DB_DATABASE" value="test_db_phpunit" force="true"/>
         <env name="BCRYPT_ROUNDS" value="4"/>
         <env name="CACHE_DRIVER" value="array"/>
         <env name="SESSION_DRIVER" value="array"/>

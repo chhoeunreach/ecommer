@@ -72,6 +72,12 @@ class AizUploadController extends Controller
 
     public function upload(Request $request)
     {
+        // The route is public; without this a guest's file is written to
+        // disk before Auth::user()->id fails further down.
+        if (!Auth::check()) {
+            abort(401);
+        }
+
         $type = array(
             "jpg" => "image",
             "jpeg" => "image",
@@ -399,7 +405,11 @@ class AizUploadController extends Controller
 
     public function get_preview_files(Request $request)
     {
-        $ids = explode(',', $request->ids);
+        // Integers only: these ids are interpolated into FIELD() below.
+        $ids = array_values(array_filter(array_map('intval', explode(',', (string) $request->ids))));
+        if (empty($ids)) {
+            return [];
+        }
         $files = Upload::whereIn('id', $ids)
             ->orderByRaw("FIELD(id, " . implode(',', $ids) . ")")
             ->get();

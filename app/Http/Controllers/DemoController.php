@@ -82,7 +82,7 @@ class DemoController extends Controller
     {
         $zip = new ZipArchive;
         $zip->open(base_path('public/uploads.zip'));
-        $zip->extractTo('public/uploads');
+        \App\Utility\ZipUtility::safeExtract($zip, 'public/uploads', true);
 
     }
 

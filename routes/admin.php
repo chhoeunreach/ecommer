@@ -94,8 +94,8 @@ use Illuminate\Support\Facades\Route;
   | contains the "web" middleware group. Now create something great!
   |
  */
-//Update Routes
-Route::controller(UpdateController::class)->group(function () {
+//Update Routes: admin only (step0 extracts an uploaded zip into the project root).
+Route::controller(UpdateController::class)->middleware(['auth', 'admin'])->group(function () {
     Route::post('/update', 'step0')->name('update');
     Route::get('/update/step1', 'step1')->name('update.step1');
     Route::get('/update/step2', 'step2')->name('update.step2');

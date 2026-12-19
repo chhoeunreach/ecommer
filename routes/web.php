@@ -65,7 +65,8 @@ use Illuminate\Support\Facades\Route;
   |
  */
 
-Route::controller(DemoController::class)->group(function () {
+// One-off data migration scripts: admin only (were publicly reachable).
+Route::controller(DemoController::class)->middleware(['auth', 'admin'])->group(function () {
     Route::get('/demo/cron_1', 'cron_1');
     Route::get('/demo/cron_2', 'cron_2');
     Route::get('/convert_assets', 'convert_assets');
@@ -136,8 +137,6 @@ Route::controller(HomeController::class)->group(function () {
     Route::get('/users/registration', 'registration')->name('user.registration')->middleware('handle-demo-login')->middleware('portfolio-view');
     Route::post('/users/login/cart', 'cart_login')->name('cart.login.submit')->middleware('handle-demo-login');
 
-    Route::post('/import-data', 'import_data');
-
     //Home Page
     Route::get('/', 'index')->name('home');
     Route::get('/home', 'index');
@@ -192,7 +191,7 @@ Route::controller(HomeController::class)->group(function () {
 
     Route::get('/track-your-order', 'trackOrder')->name('orders.track');
 
-    Route::get('/reset-seller-monthly-tokens', 'resetSellerMonthlyTokens');
+    Route::get('/reset-seller-monthly-tokens', 'resetSellerMonthlyTokens')->middleware(['auth', 'admin']);
 
 });
 

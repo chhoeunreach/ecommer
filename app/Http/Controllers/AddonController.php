@@ -92,7 +92,7 @@ class AddonController extends Controller
                 $dir = trim($zip->getNameIndex(0), '/');
 
                 if ($res === true) {
-                    $res = $zip->extractTo(base_path('temp/' . $random_dir . '/addons'));
+                    $res = \App\Utility\ZipUtility::safeExtract($zip, base_path('temp/' . $random_dir . '/addons'));
                     $zip->close();
                 } else {
                     dd('could not open');
