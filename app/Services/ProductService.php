@@ -676,7 +676,11 @@ class ProductService
         }
         unset($collection['flat_shipping_cost']);
         $slug = Str::slug($collection['name'] ?? 'draft-product');
-        $same_slug_count = Product::where('slug', 'LIKE', $slug . '%')->count();
+        // Leave this draft out, or its own slug gains a number on every save.
+        $same_slug_count = Product::where('slug', 'LIKE', $slug . '%')
+            ->when($collection['id'] ?? null, function ($query, $id) {
+                $query->where('id', '!=', $id);
+            })->count();
         $slug_suffix = $same_slug_count ? '-' . ($same_slug_count + 1) : '';
         $slug .= $slug_suffix;
 
@@ -733,6 +737,13 @@ class ProductService
             'attributes'
         ))->toArray();
 
+        // As in store(): fields such as video_link[] arrive as arrays, and
+        // saving them unencoded made every draft fail.
+        foreach ($productData as $key => $value) {
+            if (is_array($value)) {
+                $productData[$key] = json_encode($value);
+            }
+        }
 
         // Create or update the product
         if (isset($collection['id']) && $collection['id']) {

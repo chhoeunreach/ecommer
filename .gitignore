@@ -78,6 +78,7 @@ yarn-error.log*
 /public/assets/*
 !/public/assets/css/
 /public/assets/css/*
+!/public/assets/css/product-form.css
 !/public/assets/css/kneayerng-home.css
 !/public/assets/css/product-details-v2.css
 !/public/assets/css/category-listing.css

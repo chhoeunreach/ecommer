@@ -14,6 +14,11 @@ class ProductStockService
         //Log::info('Product Stock Request:', $data);
         $collection = collect($data);
 
+        // Two colors can share one code; without this every variant would be saved twice.
+        if (is_array($collection->get('colors'))) {
+            $collection['colors'] = array_values(array_unique($collection['colors']));
+        }
+
         $options = ProductUtility::get_attribute_options($collection);
         
         //Generates the combinations of customer choice options
@@ -34,7 +39,7 @@ class ProductStockService
                     $rowKeys = [$fieldKey];
                 }
 
-                foreach ($rowKeys as $rowKey) {
+                foreach (array_unique($rowKeys) as $rowKey) {
                     // If the user removed this variant row from the UI, its inputs won't be in the request.
                     if (!request()->has('price_' . $rowKey)) {
                         continue;
@@ -43,13 +48,13 @@ class ProductStockService
                     $product_stock = new ProductStock();
                     $product_stock->product_id = $product->id;
                     $product_stock->variant = $str;
-                    $product_stock->price = request()->input('price_' . $rowKey, $collection['unit_price']);
+                    $product_stock->price = request()->input('price_' . $rowKey) ?? 0;
                     $product_stock->sku = request()->input('sku_' . $rowKey, $str);
                     $product_stock->storage = is_array(request()->input('storage_' . $rowKey)) ? implode(',', request()->input('storage_' . $rowKey)) : request()->input('storage_' . $rowKey);
                     $product_stock->country = is_array(request()->input('country_' . $rowKey)) ? implode(',', request()->input('country_' . $rowKey)) : request()->input('country_' . $rowKey);
                     $product_stock->condition = is_array(request()->input('condition_' . $rowKey)) ? implode(',', request()->input('condition_' . $rowKey)) : request()->input('condition_' . $rowKey);
                     $product_stock->code = request()->input('code_' . $rowKey);
-                    $product_stock->qty = request()->input('qty_' . $rowKey, 0);
+                    $product_stock->qty = request()->input('qty_' . $rowKey) ?? 0;
                     $product_stock->image = request()->input('img_' . $rowKey);
                     $product_stock->warranty_id = request()->input('warranty_' . $rowKey) ?: null;
                     $product_stock->save();
@@ -81,6 +86,10 @@ class ProductStockService
             $product_stock->price       = $stock->price;
             $product_stock->sku         = null;
             $product_stock->qty         = $stock->qty;
+            $product_stock->storage     = $stock->storage;
+            $product_stock->condition   = $stock->condition;
+            $product_stock->country     = $stock->country;
+            $product_stock->image       = $stock->image;
             $product_stock->warranty_id = $stock->warranty_id;
             $product_stock->save();
         }
