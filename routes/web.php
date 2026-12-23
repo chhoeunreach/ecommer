@@ -204,9 +204,12 @@ Route::post('/currency', [CurrencyController::class, 'changeCurrency'])->name('c
 // Size Chart Show
 Route::get('/size-charts-show/{id}', [SizeChartController::class, 'show'])->name('size-charts-show');
 
-Route::get('/sitemap.xml', function () {
-    return base_path('sitemap.xml');
-});
+Route::get('/sitemap.xml', \App\Http\Controllers\SitemapController::class)->name('sitemap');
+
+// CSP violation reports (Content-Security-Policy-Report-Only). No CSRF: browsers post these without a token.
+Route::post('/csp-report', \App\Http\Controllers\CspReportController::class)
+    ->withoutMiddleware([\App\Http\Middleware\VerifyCsrfToken::class])
+    ->name('csp.report');
 
 // Classified Product
 Route::controller(CustomerProductController::class)->group(function () {

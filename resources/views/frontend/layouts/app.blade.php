@@ -83,7 +83,7 @@
     @if(get_setting('homepage_select') == 'kneayerng_v1')
     <link rel="stylesheet" href="{{ static_asset('assets/css/kneayerng-home.css?v=') }}{{ filemtime(public_path('assets/css/kneayerng-home.css')) }}">
     @endif
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <link rel="stylesheet" href="{{ static_asset('vendor-pinned/sweetalert2-11.26.28/sweetalert2.min.css') }}">
     <script>
         var AIZ = AIZ || {};
         AIZ.local = {
@@ -1912,7 +1912,7 @@
     }
     </script>
 
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
+    <script src="{{ static_asset('vendor-pinned/sweetalert2-11.26.28/sweetalert2.all.min.js') }}"></script>
     @yield('script')
 
     <script>

@@ -161,4 +161,29 @@ return [
         'issuer' => env('SECURITY_2FA_ISSUER', 'Kneayerng VIP Phone Shop'),
     ],
 
+    /*
+    | Browser security headers (app/Http/Middleware/SecurityHeaders.php).
+    | CSP starts in Report-Only mode: read "CSP violation" lines in
+    | storage/logs/security-*.log, adjust, then set SECURITY_CSP_REPORT_ONLY=false.
+    */
+    'headers' => [
+        'enabled' => env('SECURITY_HEADERS_ENABLED', true),
+        'csp_report_only' => env('SECURITY_CSP_REPORT_ONLY', true),
+        'csp' => implode('; ', [
+            "default-src 'self'",
+            "script-src 'self' 'unsafe-inline' 'unsafe-eval' https:",
+            "style-src 'self' 'unsafe-inline' https:",
+            "font-src 'self' data: https:",
+            "img-src 'self' data: blob: https:",
+            "media-src 'self' blob: https:",
+            "connect-src 'self' https:",
+            "frame-src 'self' https:",
+            "frame-ancestors 'self'",
+            "form-action 'self' https:",
+            "base-uri 'self'",
+            "object-src 'none'",
+            'report-uri /csp-report',
+        ]),
+    ],
+
 ];
