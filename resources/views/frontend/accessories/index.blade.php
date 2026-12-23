@@ -22,16 +22,17 @@
     }
 </style>
 
+<main class="ky-accessories-page">
 <section class="shadcn-section">
     <div class="container">
-        <div class="text-center">
+        <div class="text-center ky-accessories-page__head">
             <h1 class="shadcn-header-title">{{ translate('Our Accessories') }}</h1>
             <p class="shadcn-header-subtitle">{{ translate('Explore our premium collection of accessories designed just for you.') }}</p>
         </div>
 
-        <div class="row gutters-16 row-cols-xxl-6 row-cols-xl-5 row-cols-lg-4 row-cols-md-3 row-cols-2 justify-content-center">
+        <div class="row gutters-16 row-cols-xxl-6 row-cols-xl-5 row-cols-lg-4 row-cols-md-3 row-cols-2 justify-content-center" id="accessories-grid">
             @forelse ($accessories as $accessory)
-                <div class="col listing-product-card mb-3">
+                <div class="col ky-accessory-item listing-product-card mb-3">
                     @include('frontend.' . get_setting('homepage_select') . '.partials.home_accessory_box', ['accessory' => $accessory])
                 </div>
             @empty
@@ -46,5 +47,6 @@
         </div>
     </div>
 </section>
+</main>
 
 @endsection

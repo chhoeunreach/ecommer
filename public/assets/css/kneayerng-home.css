@@ -2110,423 +2110,68 @@
     }
 }
 
-/* New computers — dedicated card system */
-.kneayerng-home .ky-computers-section {
-    margin-top: clamp(32px, 5vw, 58px) !important;
-}
+/* New computers: compact cards, sized to match the products above */
+.kneayerng-home .ky-computers-section { margin-top: clamp(28px, 4vw, 48px); }
+.ky-pc-grid { display: grid; gap: 20px; }
+.ky-pc-grid.is-few { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ky-pc-grid.is-few[data-count="1"] { grid-template-columns: minmax(0, 1fr); }
+.ky-pc-grid.is-many { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 
-.kneayerng-home .ky-computers-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    margin-bottom: 18px;
-    padding-bottom: 16px;
-    border-bottom: 1px solid #e7e9ef;
-}
+.ky-pc { position: relative; display: flex; min-width: 0; flex-direction: column; overflow: hidden; border: 1px solid #e7e9ef; border-radius: 14px; background: #fff; transition: border-color 200ms ease, box-shadow 200ms ease; }
+.ky-pc:hover { border-color: #d3d7e0; box-shadow: 0 10px 24px rgba(18, 28, 45, .08); }
+.ky-pc__media { position: relative; flex: none; background: #f4f5f7; }
+.ky-pc__photo { display: block; aspect-ratio: 1 / .86; }
+.ky-pc__photo img { width: 100%; height: 100%; object-fit: contain; }
+.ky-pc__badge { position: absolute; top: 10px; left: 10px; padding: 3px 9px; border-radius: 99px; background: #fff; color: #35051e; box-shadow: 0 1px 4px rgba(0, 0, 0, .12); font-size: 11.5px; font-weight: 700; text-transform: capitalize; }
+.ky-pc__badge.is-sale { background: #c81e1e; color: #fff; }
+.ky-pc__body { display: flex; min-width: 0; flex: 1; flex-direction: column; padding: 12px; }
+.ky-pc__brand { color: #626a7a; font-size: 12.5px; font-weight: 600; }
+.ky-pc__title { margin: 0; font-size: 14px; font-weight: 600; line-height: 1.5; }
+.ky-pc__title a { color: #111827; text-decoration: none; }
+.ky-pc__title a:hover { color: #35051e; }
+.ky-pc__specs { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; }
+.ky-pc__specs li { padding: 3px 8px; border-radius: 6px; background: #f1f3f7; color: #374151; font-size: 12px; font-weight: 600; }
+.ky-pc__facts { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; color: #4b5563; font-size: 13px; }
+.ky-pc__facts > span { display: inline-flex; align-items: center; gap: 6px; }
+.ky-pc__facts .las { font-size: 17px; }
+.ky-pc__colors > i { width: 16px; height: 16px; border: 1px solid rgba(0, 0, 0, .18); border-radius: 50%; }
+.ky-pc__footer { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 12px; }
+.ky-pc__price small { display: block; color: #626a7a; font-size: 12px; }
+.ky-pc__price strong { color: #111827; font-size: 16px; font-weight: 800; }
+.ky-pc__ask { color: #374151; font-size: 14px; font-weight: 600; }
+.ky-pc__price del { margin-left: 6px; color: #6b7280; font-size: 13px; }
+.ky-pc__cta { display: inline-flex; min-height: 38px; align-items: center; justify-content: center; gap: 7px; padding: 0 16px; border-radius: 8px; background: #111827; color: #fff !important; font-size: 13px; font-weight: 700; text-decoration: none !important; }
+.ky-pc__cta:hover { background: #35051e; }
+.ky-pc a:focus-visible { outline: 3px solid #3390f3; outline-offset: 2px; }
 
-.kneayerng-home .ky-computers-heading__title {
-    display: flex;
-    min-width: 0;
-    align-items: center;
-    gap: 12px;
-}
+/* Few computers: photo beside the details */
+.is-few .ky-pc { flex-direction: row; min-height: 216px; }
+.is-few .ky-pc__media { width: 216px; }
+.is-few .ky-pc__photo { position: absolute; inset: 0; aspect-ratio: auto; }
+.is-few .ky-pc__body { padding: 16px 20px; }
+.is-few .ky-pc__title { font-size: 17px; font-weight: 700; }
+.is-few .ky-pc__price strong { font-size: 20px; }
 
-.kneayerng-home .ky-computers-heading__icon {
-    display: inline-flex;
-    width: 44px;
-    height: 44px;
-    flex: 0 0 44px;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid rgba(53, 5, 30, 0.14);
-    border-radius: 14px;
-    background: linear-gradient(145deg, #f4f0ff, #ffffff);
-    color: #6d3df1;
-    box-shadow: 0 6px 18px rgba(109, 61, 241, 0.09);
-    font-size: 22px;
-}
+/* Many computers: same shape as the product cards */
+.is-many .ky-pc__facts { display: none; }
+.is-many .ky-pc__cta { width: 100%; }
 
-.kneayerng-home .ky-computers-heading h3 {
-    margin: 0;
-    color: #111827;
-    font-size: 20px;
-    font-weight: 800;
-    letter-spacing: -0.035em;
+@media (max-width: 1099px) {
+    .ky-pc-grid.is-many { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .is-few .ky-pc__media { width: 40%; max-width: 180px; }
+    .is-few .ky-pc__body { padding: 14px; }
 }
-
-.kneayerng-home .ky-computers-heading p {
-    margin: 3px 0 0;
-    color: #7b8190;
-    font-size: 12px;
-}
-
-.kneayerng-home .ky-computers-view-all {
-    display: inline-flex;
-    min-height: 38px;
-    flex: 0 0 auto;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    padding: 8px 13px;
-    border: 1px solid #e3e5eb;
-    border-radius: 12px;
-    background: #fff;
-    color: #232633;
-    font-size: 12px;
-    font-weight: 700;
-    text-decoration: none !important;
-    transition: border-color 200ms ease, color 200ms ease, box-shadow 200ms ease, transform 200ms ease;
-}
-
-.kneayerng-home .ky-computers-view-all:hover {
-    border-color: rgba(109, 61, 241, 0.35);
-    color: #6d3df1;
-    box-shadow: 0 7px 18px rgba(31, 35, 48, 0.08);
-    transform: translateY(-2px);
-}
-
-.kneayerng-home #newest-computers-list > .single-product-item {
-    width: 100%;
-    max-width: none;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    border-radius: 20px;
-    background: transparent;
-    box-shadow: none;
-}
-
-.kneayerng-home #newest-computers-list > .single-product-item:hover {
-    box-shadow: none;
-    transform: none;
-}
-
-.kneayerng-home .ky-computer-card {
-    position: relative;
-    display: flex;
-    width: 100%;
-    height: 100%;
-    min-width: 0;
-    flex-direction: column;
-    overflow: hidden;
-    border: 1px solid #e5e7ed;
-    border-radius: 20px;
-    background: #fff;
-    box-shadow: 0 7px 22px rgba(25, 28, 40, 0.06);
-    transition: border-color 240ms ease, box-shadow 240ms ease, transform 240ms cubic-bezier(.2, .75, .25, 1);
-}
-
-.kneayerng-home .ky-computer-card:hover {
-    border-color: rgba(109, 61, 241, 0.26);
-    box-shadow: 0 18px 36px rgba(35, 28, 65, 0.12);
-    transform: translateY(-6px);
-}
-
-.kneayerng-home .ky-computer-card__media {
-    position: relative;
-    display: block;
-    overflow: hidden;
-    aspect-ratio: 4 / 3;
-    margin: 8px 8px 0;
-    border-radius: 15px;
-    background: #f4f5f8;
-}
-
-.kneayerng-home .ky-computer-card__image {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.kneayerng-home .ky-computer-card__image .product-main-image {
-    display: block;
-    width: 100%;
-    height: 100%;
-    padding: 0;
-    object-fit: cover !important;
-    object-position: center !important;
-    transition: transform 350ms cubic-bezier(.2, .75, .25, 1);
-}
-
-.kneayerng-home .ky-computer-card:hover .ky-computer-card__image .product-main-image {
-    transform: scale(1.06);
-}
-
-.kneayerng-home .ky-computer-card__new,
-.kneayerng-home .ky-computer-card__discount {
-    position: absolute;
-    z-index: 2;
-    top: 10px;
-    display: inline-flex;
-    min-height: 23px;
-    align-items: center;
-    padding: 4px 8px;
-    border-radius: 999px;
-    font-size: 9px;
-    font-weight: 800;
-    letter-spacing: 0.04em;
-    line-height: 1;
-    text-transform: uppercase;
-}
-
-.kneayerng-home .ky-computer-card__new {
-    left: 10px;
-    background: rgba(255, 255, 255, 0.92);
-    color: #35051e;
-    box-shadow: 0 4px 12px rgba(25, 28, 40, 0.08);
-}
-
-.kneayerng-home .ky-computer-card__discount {
-    right: 42px;
-    background: #ef4444;
-    color: #fff;
-}
-
-.kneayerng-home .ky-computer-card__open {
-    position: absolute;
-    z-index: 2;
-    top: 9px;
-    right: 9px;
-    display: inline-flex;
-    width: 26px;
-    height: 26px;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid rgba(255, 255, 255, 0.8);
-    border-radius: 9px;
-    background: rgba(255, 255, 255, 0.9);
-    color: #222634;
-    box-shadow: 0 4px 12px rgba(25, 28, 40, 0.08);
-    font-size: 13px;
-}
-
-.kneayerng-home .ky-computer-card__open i {
-    transform: rotate(45deg);
-}
-
-.kneayerng-home .ky-computer-card__body {
-    display: flex;
-    min-height: 142px;
-    flex: 1 1 auto;
-    flex-direction: column;
-    padding: 13px 14px 14px;
-}
-
-.kneayerng-home .ky-computer-card__meta {
-    display: flex;
-    min-width: 0;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6px;
-    margin-bottom: 6px;
-    color: #7b8190;
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 0.055em;
-    text-transform: uppercase;
-}
-
-.kneayerng-home .ky-computer-card__meta > span:first-child {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.kneayerng-home .ky-computer-card__config {
-    display: inline-flex;
-    flex: 0 0 auto;
-    align-items: center;
-    gap: 3px;
-    color: #6d3df1;
-    letter-spacing: 0;
-    text-transform: none;
-}
-
-.kneayerng-home .ky-computer-card__title {
-    display: -webkit-box;
-    height: 40px;
-    margin: 0;
-    overflow: hidden;
-    color: #151824;
-    font-size: 14px;
-    font-weight: 750;
-    letter-spacing: -0.02em;
-    line-height: 1.42;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-}
-
-.kneayerng-home .ky-computer-card__title a {
-    color: inherit;
-    text-decoration: none !important;
-}
-
-.kneayerng-home .ky-computer-card__title a:hover {
-    color: #6d3df1;
-}
-
-.kneayerng-home .ky-computer-card__footer {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 8px;
-    margin-top: auto;
-    padding-top: 12px;
-}
-
-.kneayerng-home .ky-computer-card__pricing {
-    display: flex;
-    min-width: 0;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 1px 6px;
-}
-
-.kneayerng-home .ky-computer-card__pricing small {
-    width: 100%;
-    color: #8a909e;
-    font-size: 9px;
-    font-weight: 600;
-}
-
-.kneayerng-home .ky-computer-card__pricing .shadcn-price-current {
-    color: #111827 !important;
-    font-size: 16px !important;
-    font-weight: 850 !important;
-    letter-spacing: -0.035em !important;
-}
-
-.kneayerng-home .ky-computer-card__pricing .shadcn-price-old {
-    color: #9ba0ac !important;
-    font-size: 10px !important;
-}
-
-.kneayerng-home .ky-computer-card__cta {
-    display: inline-flex;
-    width: 34px;
-    height: 34px;
-    flex: 0 0 34px;
-    align-items: center;
-    justify-content: center;
-    border-radius: 11px;
-    background: #6d3df1;
-    color: #fff !important;
-    box-shadow: 0 7px 16px rgba(109, 61, 241, 0.25);
-    text-decoration: none !important;
-    transition: background 200ms ease, box-shadow 200ms ease, transform 200ms ease;
-}
-
-.kneayerng-home .ky-computer-card__cta:hover {
-    background: #5727da;
-    box-shadow: 0 9px 20px rgba(109, 61, 241, 0.32);
-    transform: translateX(2px);
-}
-
 @media (max-width: 767px) {
-    .kneayerng-home .ky-computers-section {
-        margin-top: 30px !important;
-    }
-
-    .kneayerng-home .ky-computers-heading {
-        margin: 0 16px 14px;
-        padding-bottom: 12px;
-    }
-
-    .kneayerng-home .ky-computers-heading__icon {
-        width: 38px;
-        height: 38px;
-        flex-basis: 38px;
-        border-radius: 12px;
-        font-size: 19px;
-    }
-
-    .kneayerng-home .ky-computers-heading h3 {
-        font-size: 18px;
-    }
-
-    .kneayerng-home .ky-computers-heading p {
-        display: none;
-    }
-
-    .kneayerng-home .ky-computers-view-all {
-        min-height: 34px;
-        padding: 6px 10px;
-        border-color: transparent;
-        background: #fff5d8;
-        color: #35051e;
-        font-size: 11px;
-    }
-
-    .kneayerng-home #newest-computers-list {
-        padding: 0 16px;
-    }
-
-    .kneayerng-home .ky-computer-card {
-        border-radius: 17px;
-        box-shadow: 0 5px 17px rgba(25, 28, 40, 0.065);
-    }
-
-    .kneayerng-home .ky-computer-card__media {
-        margin: 6px 6px 0;
-        border-radius: 13px;
-    }
-
-    .kneayerng-home .ky-computer-card__body {
-        min-height: 132px;
-        padding: 11px;
-    }
-
-    .kneayerng-home .ky-computer-card__config {
-        display: none;
-    }
-
-    .kneayerng-home .ky-computer-card__title {
-        height: 36px;
-        font-size: 12.5px;
-        line-height: 1.42;
-    }
-
-    .kneayerng-home .ky-computer-card__footer {
-        padding-top: 9px;
-    }
-
-    .kneayerng-home .ky-computer-card__pricing .shadcn-price-current {
-        font-size: 15px !important;
-    }
-
-    .kneayerng-home .ky-computer-card__cta {
-        width: 32px;
-        height: 32px;
-        flex-basis: 32px;
-        border-radius: 10px;
-    }
-}
-
-@media (max-width: 374px) {
-    .kneayerng-home #newest-computers-list {
-        gap: 8px !important;
-        padding-right: 12px;
-        padding-left: 12px;
-    }
-
-    .kneayerng-home .ky-computer-card__body {
-        min-height: 126px;
-        padding: 9px;
-    }
-
-    .kneayerng-home .ky-computer-card__pricing small,
-    .kneayerng-home .ky-computer-card__new {
-        font-size: 8px;
-    }
-
-    .kneayerng-home .ky-computer-card__cta {
-        width: 29px;
-        height: 29px;
-        flex-basis: 29px;
-    }
+    .ky-pc-grid { gap: 12px; }
+    .ky-pc-grid.is-few { grid-template-columns: minmax(0, 1fr); }
+    .ky-pc-grid.is-many { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .is-few .ky-pc { min-height: 150px; }
+    .is-few .ky-pc__media { width: 36%; }
+    .is-few .ky-pc__body { padding: 12px; }
+    .is-few .ky-pc__title { font-size: 15px; }
+    .is-few .ky-pc__price strong { font-size: 17px; }
+    .ky-pc__facts { display: none; }
+    .ky-pc__cta { padding: 0 12px; background: #35051e; }
 }
 
 /* Final product-card polish: preserve the complete product photo and reduce empty space. */
@@ -4350,5 +3995,736 @@
 
     nav.ky-mobile-category-pills .ky-mobile-category-pill.active i {
         color: #f4cd42;
+    }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   Phone polish: final layer.
+
+   The homepage view prints its own <style> block after this file, so rules
+   here start from main.kneayerng-home to outrank it.
+   ───────────────────────────────────────────────────────────────────────── */
+@media (max-width: 767px) {
+    /* Header */
+    .ky-mobile-app-header .ky-mobile-brand img {
+        max-width: 150px !important;
+        max-height: 44px;
+    }
+
+    /* One style for every section link. */
+    main.kneayerng-home .ky-showcase-heading a.ky-showcase-view-all,
+    main.kneayerng-home .ky-deal-heading a.ky-deal-button,
+    main.kneayerng-home a.ky-featured-categories-all,
+    main.kneayerng-home a.ky-category-view-all,
+    main.kneayerng-home a.ky-newest-see-all,
+    main.kneayerng-home a.ky-ipads-view-all,
+    main.kneayerng-home a.ky-accessories-view-all {
+        display: inline-flex !important;
+        min-height: 36px;
+        flex: 0 0 auto;
+        align-items: center;
+        gap: 5px;
+        padding: 7px 12px !important;
+        border: 0 !important;
+        border-radius: 11px !important;
+        background: #fff5d8 !important;
+        box-shadow: none !important;
+        color: #35051e !important;
+        font-size: 12px !important;
+        font-weight: 700 !important;
+        line-height: 1.2;
+        text-decoration: none;
+        white-space: nowrap;
+        transform: none;
+    }
+
+    main.kneayerng-home a.ky-category-view-all i {
+        margin: 0 !important;
+    }
+
+    /* Hero: one height for every slide, so no blank strip under the shorter ones. */
+    main.kneayerng-home .hero-banner-carousel .hero-banner-wrapper {
+        padding: 0 !important;
+    }
+
+    main.kneayerng-home .hero-banner-carousel .hero-banner-container {
+        aspect-ratio: 2 / 1 !important;
+    }
+
+    main.kneayerng-home .hero-banner-carousel .hero-banner-container img {
+        height: 100% !important;
+    }
+
+    /* Today's / flash deals: a plain section instead of a card holding cards. */
+    main.kneayerng-home .ky-deals-shell {
+        padding: 0 !important;
+        background: #fff;
+    }
+
+    main.kneayerng-home .ky-deals-grid .ky-deal-panel {
+        padding: 20px 14px !important;
+        border: 0;
+        border-radius: 0;
+        background: #fff;
+        box-shadow: none;
+    }
+
+    main.kneayerng-home .ky-deals-grid .ky-deal-heading {
+        gap: 12px;
+        margin-bottom: 12px;
+        padding-bottom: 12px;
+    }
+
+    main.kneayerng-home .ky-deal-kicker-today {
+        border-color: transparent;
+        background: #fff5d8;
+        color: #70551b;
+    }
+
+    main.kneayerng-home .ky-deals-grid .fd-product-card,
+    main.kneayerng-home .ky-deals-grid .td-product-card {
+        margin: 4px !important;
+        padding: 8px !important;
+        border: 1px solid #e7e9ef !important;
+    }
+
+    main.kneayerng-home .ky-deals-grid .ky-product-name {
+        font-size: 13px !important;
+        line-height: 19px;
+    }
+
+    main.kneayerng-home .ky-deals-grid .ky-cart-button {
+        width: 36px;
+        height: 36px;
+        border-radius: 12px;
+        background: #35051e !important;
+        box-shadow: none;
+        color: #f4cd42 !important;
+        transform: none;
+    }
+
+    /* Featured categories: title and link share a row. */
+    main.kneayerng-home .ky-featured-categories {
+        padding-top: 20px !important;
+        padding-bottom: 16px !important;
+    }
+
+    main.kneayerng-home .ky-featured-categories .row {
+        margin-right: -14px;
+        margin-left: -14px;
+    }
+
+    main.kneayerng-home .ky-featured-categories .row > [class*="col"] {
+        margin-top: 0 !important;
+        margin-bottom: 14px !important;
+        padding: 0 14px !important;
+    }
+
+    main.kneayerng-home .ky-featured-categories .row > [class*="col"]:last-child {
+        margin-bottom: 0 !important;
+    }
+
+    main.kneayerng-home .ky-featured-categories__head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    main.kneayerng-home .ky-featured-categories__head h5 {
+        margin: 0 !important;
+        font-size: 19px !important;
+    }
+
+    main.kneayerng-home .ky-featured-categories__head p {
+        display: none;
+    }
+
+    /* Category cards: swipe sideways rather than three full-height blocks. */
+    main.kneayerng-home .ky-category-strip {
+        flex-wrap: nowrap;
+        margin: 0 -14px;
+        padding: 0 14px 4px;
+        gap: 12px;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scroll-padding-left: 14px;
+        scroll-snap-type: x proximity;
+        scrollbar-width: none;
+    }
+
+    main.kneayerng-home .ky-category-strip::-webkit-scrollbar {
+        display: none;
+    }
+
+    main.kneayerng-home .ky-category-strip > [class*="col"] {
+        width: 80%;
+        max-width: 320px;
+        flex: 0 0 80%;
+        margin: 0 !important;
+        padding: 0;
+        scroll-snap-align: start;
+    }
+
+    main.kneayerng-home .ky-category-strip > :only-child {
+        max-width: none;
+        flex-basis: 100%;
+    }
+
+    main.kneayerng-home .ky-category-card {
+        margin: 0;
+    }
+
+    main.kneayerng-home .ky-category-card .ky-category-card-header {
+        padding: 10px 10px 10px 14px !important;
+        background: #fff;
+    }
+
+    main.kneayerng-home .ky-category-card .ky-category-cover-new {
+        display: flex !important;
+        height: 160px !important;
+        padding: 10px;
+    }
+
+    /* Product cards: the title spans the card; the button sits beside the price. */
+    main.kneayerng-home .shadcn-product-card:not(.ky-accessory-card) .shadcn-card-body {
+        position: relative;
+        display: block !important;
+        padding: 10px 4px 2px !important;
+    }
+
+    main.kneayerng-home .shadcn-product-card:not(.ky-accessory-card) .shadcn-card-content {
+        display: flex;
+        height: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    main.kneayerng-home .shadcn-product-card:not(.ky-accessory-card) .shadcn-product-title {
+        width: 100%;
+        height: 38px !important;
+        min-height: 38px;
+        font-size: 13.5px !important;
+        line-height: 19px !important;
+    }
+
+    main.kneayerng-home .shadcn-product-card:not(.ky-accessory-card) .ky-product-variant {
+        width: auto;
+        max-width: 100%;
+        flex: 0 0 auto;
+    }
+
+    main.kneayerng-home .shadcn-product-card:not(.ky-accessory-card) .shadcn-price-container {
+        width: 100%;
+        min-height: 36px !important;
+        align-items: center !important;
+        align-content: center;
+        margin-top: auto !important;
+        padding: 0 42px 0 0 !important;
+        gap: 0 5px !important;
+    }
+
+    main.kneayerng-home .shadcn-product-card:not(.ky-accessory-card) .shadcn-card-action {
+        position: absolute;
+        right: 2px;
+        bottom: 2px;
+        min-height: 0;
+    }
+
+    /* One icon in the button; the cart replaces the sliders glyph. */
+    main.kneayerng-home #newest-products-list .shadcn-cta-btn.ky-options-button i.la-sliders-h {
+        display: none !important;
+    }
+
+    /* The wishlist link is caught by "image links are 100% wide", which squashed it. */
+    main.kneayerng-home .shadcn-product-card .shadcn-card-img-wrap a.shadcn-action-btn {
+        display: inline-flex !important;
+        width: 32px !important;
+        min-width: 32px;
+        height: 32px !important;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        border-radius: 50%;
+        color: #667085;
+    }
+
+    main.kneayerng-home .shadcn-product-card .shadcn-card-img-wrap a.shadcn-action-btn:nth-child(n + 2) {
+        display: none !important;
+    }
+
+    main.kneayerng-home .shadcn-product-card a.shadcn-action-btn svg {
+        width: 16px;
+        height: 16px;
+        fill: none;
+    }
+
+    main.kneayerng-home .shadcn-product-card a.shadcn-action-btn:hover svg path {
+        fill: none !important;
+    }
+
+    /* Carousel cards match the grid's cards. */
+    main.kneayerng-home .ky-showcase-card .ky-mobile-favorite {
+        width: 32px;
+        height: 32px;
+    }
+
+    main.kneayerng-home .ky-showcase-card .ky-mobile-card-action {
+        width: 36px;
+        min-width: 36px;
+        max-width: 36px;
+        height: 36px;
+        min-height: 36px;
+        border-radius: 12px;
+    }
+
+    main.kneayerng-home .ky-showcase-card .ky-showcase-title {
+        font-size: 13px !important;
+    }
+
+    main.kneayerng-home .ky-showcase-card .ky-showcase-variant {
+        display: inline-block;
+        align-self: flex-start;
+        margin: 2px 1px 6px;
+        padding: 3px 8px;
+        border-radius: 999px;
+        background: #fff5d8;
+        color: #70551b !important;
+        font-weight: 700 !important;
+        letter-spacing: .03em;
+        text-transform: uppercase;
+    }
+
+    main.kneayerng-home .ky-showcase-card .ky-showcase-current-price {
+        font-size: 15px !important;
+    }
+
+    /* Accessories: start at the left edge, under the heading. */
+    main.kneayerng-home .ky-accessories-section > .d-flex {
+        align-items: center !important;
+        justify-content: space-between;
+        margin: 0 0 14px !important;
+        padding: 0 0 12px !important;
+        border-bottom: 1px solid rgba(16, 24, 40, .08) !important;
+    }
+
+    main.kneayerng-home #newest-accessories-list {
+        justify-content: flex-start !important;
+        padding-right: 0 !important;
+        padding-left: 0 !important;
+    }
+
+    main.kneayerng-home #newest-accessories-list > .single-product-item {
+        margin-right: 0 !important;
+        margin-left: 0 !important;
+    }
+
+    main.kneayerng-home #newest-accessories-list .ky-accessory-card {
+        border: 1px solid #e7e9ef !important;
+    }
+
+    /* Load more */
+    main.kneayerng-home #view-more-container {
+        margin: 22px 0 0 !important;
+    }
+
+    /* .d-flex would otherwise win and leave the button up with nothing to load. */
+    main.kneayerng-home #view-more-container.d-none {
+        display: none !important;
+    }
+
+    main.kneayerng-home #view-more-btn {
+        width: 100%;
+        min-height: 46px;
+        border: 0;
+        border-radius: 14px !important;
+        background: #35051e !important;
+        box-shadow: none !important;
+        color: #fff;
+        font-size: 14px !important;
+    }
+
+    main.kneayerng-home > #nexa-product-wrapper {
+        padding-bottom: 12px !important;
+    }
+
+    /* Carousel gutters: the default -8px list margin pushed the second card under the edge. */
+    main.kneayerng-home .ky-showcase-slider.slick-slider .slick-list {
+        margin: 0 !important;
+    }
+
+    main.kneayerng-home .ky-showcase-slider .slick-slide {
+        padding: 0 !important;
+    }
+
+    main.kneayerng-home .ky-showcase-slider .slick-slide > div > .ky-showcase-card {
+        width: calc(100% - 8px) !important;
+    }
+
+    main.kneayerng-home .ky-showcase-card .ky-mobile-card-action {
+        border-radius: 12px !important;
+    }
+
+    /* Same cart glyph as the grid cards. */
+    main.kneayerng-home .ky-showcase-card .ky-mobile-card-action i.la-sliders-h::before {
+        content: "\f07a";
+    }
+
+    /* Back to top: smaller, and only while scrolling up (see the page script),
+       so it does not sit on the cart buttons. */
+    body.aiz-page-kneayerng_v1 #backToTop {
+        width: 40px !important;
+        height: 40px !important;
+        transition: opacity .2s ease, visibility .2s ease;
+    }
+
+    body.aiz-page-kneayerng_v1 #backToTop.is-scrolling-down {
+        visibility: hidden;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    /* Opaque enough to read the labels over dark photos and the footer. */
+    nav.ky-mobile-bottom-nav {
+        background: linear-gradient(180deg, rgba(255, 255, 255, .92), rgba(255, 255, 255, .84));
+    }
+
+    nav.ky-mobile-bottom-nav .ky-mobile-nav-item {
+        color: #475467 !important;
+    }
+
+    /* Footer: it reserves the space for the nav itself, so no white strip below it. */
+    body.aiz-page-kneayerng_v1 {
+        padding-bottom: 0;
+    }
+
+    body.aiz-page-kneayerng_v1 footer.pb-7 {
+        padding-bottom: calc(92px + env(safe-area-inset-bottom)) !important;
+    }
+
+    body.aiz-page-kneayerng_v1 .footer-text-control {
+        text-align: left !important;
+    }
+
+    body.aiz-page-kneayerng_v1 .footer-widget .btn {
+        padding-right: 4px;
+        padding-left: 4px;
+    }
+
+    body.aiz-page-kneayerng_v1 .footer-widget .aiz-accordion-heading {
+        border-bottom: 1px solid rgba(255, 255, 255, .1);
+    }
+}
+
+/* Today's Deals on phones: same heading and card style as New Products, with a
+   gold tag on each photo marking the deal. */
+@media (max-width: 767px) {
+    main.kneayerng-home .ky-deals-grid .ky-today-panel {
+        padding: 18px 12px !important;
+        background: #fff;
+    }
+
+    main.kneayerng-home .ky-today-panel .ky-deal-heading {
+        margin-bottom: 14px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid rgba(16, 24, 40, .08);
+    }
+
+    main.kneayerng-home .ky-today-panel .ky-deal-title {
+        color: #101828;
+        font-size: 19px !important;
+        line-height: 1.25;
+        letter-spacing: -.035em;
+    }
+
+    /* The tag on each card says this already. */
+    main.kneayerng-home .ky-today-panel .ky-deal-kicker-today,
+    main.kneayerng-home .ky-today-panel .ky-deal-subtitle {
+        display: none;
+    }
+
+    /* Even gutters: cards line up with the heading at both edges. */
+    main.kneayerng-home .ky-today-panel .td-product-slider {
+        margin: 0 -5px !important;
+        padding: 0 !important;
+    }
+
+    main.kneayerng-home .ky-today-panel .td-product-slider .slick-list {
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    main.kneayerng-home .ky-today-panel .td-product-slider .slick-slide {
+        padding: 0 5px !important;
+    }
+
+    main.kneayerng-home .ky-today-panel .ky-deal-slide {
+        width: 100% !important;
+        max-width: none !important;
+        padding: 0 !important;
+    }
+
+    main.kneayerng-home .ky-today-panel .td-product-card,
+    main.kneayerng-home .ky-today-panel .td-product-card:hover {
+        width: 100%;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 8px !important;
+        border: 1px solid #e7e9ef !important;
+        border-radius: 18px !important;
+        box-shadow: none !important;
+        transform: none;
+    }
+
+    main.kneayerng-home .ky-today-panel .ky-deal-product-image {
+        width: 100%;
+        max-height: none;
+        border-radius: 14px !important;
+        background: #f3f4f7 !important;
+    }
+
+    /* Multiply blends the photos' white backgrounds into the tile. */
+    main.kneayerng-home .ky-today-panel .ky-deal-product-image img,
+    main.kneayerng-home .ky-today-panel .td-product-card:hover .ky-deal-product-image img {
+        padding: 22px 10px 8px;
+        mix-blend-mode: multiply;
+        transform: none;
+    }
+
+    main.kneayerng-home .ky-today-badge {
+        position: absolute;
+        z-index: 2;
+        top: 7px;
+        left: 7px;
+        padding: 3px 8px;
+        border-radius: 999px;
+        background: #f4cd42;
+        color: #35051e;
+        font-size: 10px;
+        font-weight: 800;
+        line-height: 1.4;
+    }
+
+    main.kneayerng-home .ky-today-badge.is-sale {
+        background: #d92d20;
+        color: #fff;
+    }
+
+    main.kneayerng-home .ky-today-panel .ky-product-name {
+        height: 38px;
+        margin: 10px 4px 0 !important;
+        color: #101828 !important;
+        font-size: 13.5px !important;
+        font-weight: 700;
+    }
+
+    main.kneayerng-home .ky-today-panel .ky-product-footer {
+        min-height: 36px;
+        margin-top: 8px !important;
+        padding: 0 0 0 4px !important;
+        border-top: 0;
+    }
+
+    main.kneayerng-home .ky-today-panel .ky-price-current {
+        color: #101828;
+        font-size: 15px;
+        letter-spacing: -.02em;
+    }
+
+    main.kneayerng-home .ky-today-panel .ky-price-original {
+        font-size: 11px;
+    }
+}
+
+/* Accessories on phones (homepage section and the /accessories page): two per row. A card left alone on the last row
+   (or the only card) goes full width with its photo beside the text. */
+@media (max-width: 767px) {
+    :is(main.kneayerng-home #newest-accessories-list, main.ky-accessories-page #accessories-grid) {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 12px !important;
+        padding: 0 !important;
+        overflow: visible;
+    }
+
+    :is(main.kneayerng-home #newest-accessories-list, main.ky-accessories-page #accessories-grid) > .ky-accessory-item {
+        width: 100%;
+        min-width: 0;
+        max-width: none;
+        margin: 0 !important;
+        padding: 0 !important;
+        align-self: stretch;
+    }
+
+    :is(main.kneayerng-home #newest-accessories-list, main.ky-accessories-page #accessories-grid) .ky-accessory-card {
+        display: flex;
+        width: 100%;
+        max-width: none !important;
+        height: 100% !important;
+        flex-direction: column;
+        margin: 0 !important;
+        padding: 8px !important;
+        border-radius: 18px !important;
+        box-shadow: 0 2px 12px rgba(17, 24, 39, .07) !important;
+    }
+
+    :is(main.kneayerng-home #newest-accessories-list, main.ky-accessories-page #accessories-grid) .ky-accessory-card .shadcn-card-img-wrap {
+        width: 100%;
+        max-height: none !important;
+        flex: 0 0 auto;
+        border-radius: 14px !important;
+        background: #f3f4f7 !important;
+    }
+
+    :is(main.kneayerng-home #newest-accessories-list, main.ky-accessories-page #accessories-grid) .ky-accessory-card .product-main-image {
+        mix-blend-mode: multiply;
+    }
+
+    :is(main.kneayerng-home #newest-accessories-list, main.ky-accessories-page #accessories-grid) .ky-accessory-card .shadcn-card-body {
+        position: relative;
+        display: flex !important;
+        min-height: 0;
+        flex: 1 1 auto;
+        flex-direction: column;
+        padding: 10px 4px 2px !important;
+    }
+
+    :is(main.kneayerng-home #newest-accessories-list, main.ky-accessories-page #accessories-grid) .ky-accessory-card .shadcn-product-title {
+        height: 38px !important;
+        margin: 0 0 7px !important;
+        min-height: 0;
+        font-size: 13.5px !important;
+        font-weight: 700 !important;
+        line-height: 19px !important;
+    }
+
+    :is(main.kneayerng-home #newest-accessories-list, main.ky-accessories-page #accessories-grid) .ky-accessory-card .shadcn-price-container {
+        display: flex;
+        min-height: 36px;
+        flex-wrap: wrap;
+        align-items: center !important;
+        align-content: center;
+        margin: 0 !important;
+        padding-right: 42px;
+    }
+
+    :is(main.kneayerng-home #newest-accessories-list, main.ky-accessories-page #accessories-grid) .ky-accessory-card .shadcn-price-current {
+        font-size: 15px !important;
+    }
+
+    :is(main.kneayerng-home #newest-accessories-list, main.ky-accessories-page #accessories-grid) .ky-accessory-card .shadcn-price-old {
+        font-size: 11px !important;
+    }
+
+    .ky-accessory-card .ky-accessory-cta {
+        position: absolute;
+        right: 2px;
+        bottom: 2px;
+        display: inline-flex;
+        width: 36px;
+        height: 36px;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        border-radius: 12px;
+        background: #35051e;
+        color: #f4cd42 !important;
+        font-size: 13px;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .ky-accessory-card .ky-accessory-cta span {
+        display: none;
+    }
+
+    /* Alone on its row */
+    :is(main.kneayerng-home #newest-accessories-list, main.ky-accessories-page #accessories-grid) > .ky-accessory-item:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+    }
+
+    :is(main.kneayerng-home #newest-accessories-list, main.ky-accessories-page #accessories-grid) > :last-child:nth-child(odd) .ky-accessory-card {
+        flex-direction: row;
+        align-items: stretch;
+    }
+
+    :is(main.kneayerng-home #newest-accessories-list, main.ky-accessories-page #accessories-grid) > :last-child:nth-child(odd) .shadcn-card-img-wrap {
+        width: 40%;
+        max-width: 170px;
+    }
+
+    :is(main.kneayerng-home #newest-accessories-list, main.ky-accessories-page #accessories-grid) > :last-child:nth-child(odd) .shadcn-card-body {
+        justify-content: center;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 4px 6px 4px 16px !important;
+    }
+
+    :is(main.kneayerng-home #newest-accessories-list, main.ky-accessories-page #accessories-grid) > :last-child:nth-child(odd) .ky-accessory-card .shadcn-product-title {
+        height: auto !important;
+        margin-bottom: 4px !important;
+        font-size: 15px !important;
+        line-height: 21px !important;
+    }
+
+    :is(main.kneayerng-home #newest-accessories-list, main.ky-accessories-page #accessories-grid) > :last-child:nth-child(odd) .ky-accessory-card .shadcn-price-container {
+        min-height: 0;
+        padding-right: 0;
+    }
+
+    :is(main.kneayerng-home #newest-accessories-list, main.ky-accessories-page #accessories-grid) > :last-child:nth-child(odd) .ky-accessory-card .shadcn-price-current {
+        font-size: 17px !important;
+    }
+
+    :is(main.kneayerng-home #newest-accessories-list, main.ky-accessories-page #accessories-grid) > :last-child:nth-child(odd) .ky-accessory-cta {
+        position: static;
+        width: auto;
+        height: 38px;
+        padding: 0 14px;
+        color: #fff !important;
+    }
+
+    :is(main.kneayerng-home #newest-accessories-list, main.ky-accessories-page #accessories-grid) > :last-child:nth-child(odd) .ky-accessory-cta span {
+        display: inline;
+    }
+
+    main.ky-accessories-page .shadcn-section {
+        min-height: 0;
+        padding: 20px 0 28px;
+        background: #f6f7f9;
+    }
+
+    main.ky-accessories-page .container {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+
+    main.ky-accessories-page .ky-accessories-page__head {
+        margin-bottom: 14px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid rgba(16, 24, 40, .08);
+        text-align: left !important;
+    }
+
+    main.ky-accessories-page .shadcn-header-title {
+        margin: 0 0 3px;
+        color: #101828;
+        font-size: 21px;
+        line-height: 1.25;
+    }
+
+    main.ky-accessories-page .shadcn-header-subtitle {
+        margin: 0;
+        font-size: 13px;
+        line-height: 1.45;
+    }
+
+    main.ky-accessories-page #accessories-grid {
+        margin: 0 !important;
+    }
+
+    main.ky-accessories-page #accessories-grid > .col-12 {
+        max-width: none;
+        grid-column: 1 / -1;
     }
 }
