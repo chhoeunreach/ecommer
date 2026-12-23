@@ -32,7 +32,7 @@
     @endif
     <link rel="stylesheet" href="{{ static_asset('assets/css/aiz-core.css?v=') }}{{ filemtime(public_path('assets/css/aiz-core.css')) }}">
     <link rel="stylesheet" href="{{ static_asset('assets/css/custom-style.css?v=') }}{{ filemtime(public_path('assets/css/custom-style.css')) }}">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <link rel="stylesheet" href="{{ static_asset('vendor-pinned/sweetalert2-11.26.28/sweetalert2.min.css') }}">
     <link rel="stylesheet" href="{{ static_asset('assets/css/admin-crud-feedback.css?v=') }}{{ get_setting('current_version') }}">
 
     <style>
@@ -207,7 +207,7 @@
     <script src="{{ static_asset('assets/js/vendors.js?v=') }}{{ get_setting('current_version') }}"></script>
     <script src="{{ static_asset('assets/js/aiz-core.js?v=') }}{{ filemtime(public_path('assets/js/aiz-core.js')) }}"></script>
     <script src="{{ static_asset('assets/js/aiz-form-submission.js?v=') }}{{ filemtime(public_path('assets/js/aiz-form-submission.js')) }}"></script>
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
+    <script src="{{ static_asset('vendor-pinned/sweetalert2-11.26.28/sweetalert2.all.min.js') }}"></script>
     <script>
         window.AdminCrudMessages = {
             loading: @json(translate('Processing...')),

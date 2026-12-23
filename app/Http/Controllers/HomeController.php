@@ -84,7 +84,7 @@ class HomeController extends Controller
         }
 
         $accessories = \App\Models\Accessory::where('status', 1)->latest()->take(8)->get();
-        $computers = \App\Models\Computer::with('brand')->where('status', 1)->latest()->take(8)->get();
+        $computers = \App\Models\Computer::with(['brand', 'warranty', 'stocks', 'computer_variants'])->where('status', 1)->latest()->take(8)->get();
         $ipads = \App\Models\Ipad::with('brand')->where('status', 1)->latest()->take(8)->get();
         $upcoming_products = Cache::remember('home_upcoming_products', 600, function () {
             return \App\Models\UpcomingProduct::with('brand')->active()->orderBy('sort_order')->latest()->take(16)->get();

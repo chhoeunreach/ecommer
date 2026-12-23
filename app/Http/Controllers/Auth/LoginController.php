@@ -513,9 +513,4 @@ class LoginController extends Controller
     {
         $this->middleware('guest')->except(['logout', 'account_deletion']);
     }
-
-    public function handle_demo_login()
-    {
-        return view('frontend.handle_demo_login');
-    }
 }

@@ -1105,6 +1105,11 @@
                                                         <!-- Thumbnail Image -->
                                                         <a href="{{ route('product', $product->slug) }}" title="{{ $product->getTranslation('name') }}"
                                                             class="ky-deal-product-image d-block text-center mx-auto position-relative">
+                                                            @if (discount_in_percentage($product) > 0)
+                                                                <span class="ky-today-badge is-sale d-md-none">-{{ discount_in_percentage($product) }}%</span>
+                                                            @else
+                                                                <span class="ky-today-badge d-md-none">{{ translate('Today Deal') }}</span>
+                                                            @endif
                                                             <img class="w-100 h-100 lazyload"
                                                                 src="{{ get_image($product->thumbnail) }}" data-src=""
                                                                 alt="{{ $product->getTranslation('name') }}" onerror="this.onerror=null;this.src='{{ static_asset('assets/img/placeholder.jpg') }}';">
@@ -1154,13 +1159,13 @@
         @endphp
         @if (get_setting('enable_featured_categories') == 1)
             @if (count($featured_categories) > 0)
-                <div class="layout-container mx-auto px-3 py-30px">
+                <div class="layout-container mx-auto px-3 py-30px ky-featured-categories">
                     <div class="row gutters-16">
-                        <div class="col-12 col-md-auto  mt-lg-4 pt-2 mb-2 mb-md-0">
+                        <div class="col-12 col-md-auto ky-featured-categories__head mt-lg-4 pt-2 mb-2 mb-md-0">
                             <h5 class="fs-20 fw-bold text-dark m-0"> {{ translate('Featured Categories') }} </h5>
                             <p class="fs-14 fw-400 text-dark mt-1 mb-4 mb-md-5"> {{ $featured_category_title_sub_text }} </p>
                             <a href="{{ route('categories.all') }}"
-                                class="fs-12 fw-bold text-white bg-dark rounded-pill px-3 py-3 hov-opacity-80 has-transition">{{ translate('View All Categories') }}
+                                class="fs-12 fw-bold text-white bg-dark rounded-pill px-3 py-3 hov-opacity-80 has-transition ky-featured-categories-all">{{ translate('View All Categories') }}
                             </a>
                         </div>
                         <div class="col mt-4 mt-md-0">
@@ -1423,7 +1428,7 @@
         @if (isset($mainCategories) && count($mainCategories) > 0)
             <div class="py-4 py-lg-5 bg-white border-bottom">
                 <div class="layout-container mx-auto px-3">
-                    <div class="row gutters-20">
+                    <div class="row gutters-20 ky-category-strip">
                         @foreach ($mainCategories as $key => $mainCategoryId)
                             @php
                                 $mainCategory = \App\Models\Category::find($mainCategoryId);
@@ -2008,29 +2013,23 @@
 
             <!-- Computers Section -->
             @if(isset($computers) && count($computers) > 0)
-            <div class="mt-5 ky-computers-section">
-                <div class="ky-computers-heading">
-                    <div class="ky-computers-heading__title">
-                        <span class="ky-computers-heading__icon"><i class="las la-laptop" aria-hidden="true"></i></span>
-                        <div>
-                            <h3>{{ translate('New Computers') }}</h3>
-                            <p>{{ translate('Discover the latest performance machines') }}</p>
-                        </div>
+            {{-- Up to four computers: photo beside the details, so the row never looks empty. More: a normal product grid. --}}
+            <section class="ky-computers-section" aria-labelledby="ky-computers-title">
+                <div class="ky-newest-heading">
+                    <div>
+                        <h2 id="ky-computers-title">{{ translate('New Computers') }}</h2>
+                        <p>{{ translate('Discover the latest performance machines') }}</p>
                     </div>
-                    <a href="{{ route('computers.index') }}" class="ky-computers-view-all">
+                    <a href="{{ route('computers.index') }}" class="ky-newest-see-all">
                         <span>{{ translate('View all') }}</span><i class="las la-arrow-right" aria-hidden="true"></i>
                     </a>
                 </div>
-                <div class="products-wrapper-grid" id="newest-computers-list">
+                <div class="ky-pc-grid {{ count($computers) <= 4 ? 'is-few' : 'is-many' }}" data-count="{{ count($computers) }}">
                     @foreach ($computers as $computer)
-                        <div class="grid-item single-product-item">
-                            @include('frontend.' . get_setting('homepage_select') . '.partials.home_computer_box', [
-                                'computer' => $computer
-                            ])
-                        </div>
+                        @include('frontend.kneayerng_v1.partials.home_computer_box', ['computer' => $computer])
                     @endforeach
                 </div>
-            </div>
+            </section>
             @endif
 
             <!-- iPads Section -->
@@ -2071,7 +2070,7 @@
                 </div>
                 <div class="products-wrapper-grid" id="newest-accessories-list">
                     @foreach ($accessories as $accessory)
-                        <div class="grid-item single-product-item">
+                        <div class="grid-item single-product-item ky-accessory-item">
                             @include('frontend.' . get_setting('homepage_select') . '.partials.home_accessory_box', [
                                 'accessory' => $accessory
                             ])
@@ -2304,9 +2303,16 @@
         if (btn) {
             const SCROLL_THRESHOLD = 100;
             let rafId = null;
+            let lastY = window.scrollY;
 
             const toggle = () => {
-                btn.classList.toggle('show', window.scrollY > SCROLL_THRESHOLD);
+                const y = window.scrollY;
+                btn.classList.toggle('show', y > SCROLL_THRESHOLD);
+                // Phones hide the button while scrolling down (styled in kneayerng-home.css).
+                if (Math.abs(y - lastY) > 4) {
+                    btn.classList.toggle('is-scrolling-down', y > lastY);
+                    lastY = y;
+                }
                 rafId = null;
             };
 

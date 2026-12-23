@@ -3081,6 +3081,13 @@
                             <span class="aiz-side-nav-arrow" style="color: {{ get_setting('navbar_text_color') }}"></span>
                         </a>
                         <ul class="aiz-side-nav-list level-2">
+                            @if (auth()->user()->user_type == 'admin')
+                                <li class="aiz-side-nav-item">
+                                    <a href="{{ route('security.ip.index') }}" class="aiz-side-nav-link {{ areActiveRoutes(['security.ip.index']) }}">
+                                        <span class="aiz-side-nav-text" style="color: {{ get_setting('navbar_text_color') }}">{{translate('IP Firewall')}}</span>
+                                    </a>
+                                </li>
+                            @endif
                             @can('system_update')
                                 <li class="aiz-side-nav-item">
                                     <a href="{{ route('system_update') }}" class="aiz-side-nav-link">

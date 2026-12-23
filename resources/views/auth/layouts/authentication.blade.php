@@ -83,7 +83,7 @@
         }
     </style>
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <link rel="stylesheet" href="{{ static_asset('vendor-pinned/sweetalert2-11.26.28/sweetalert2.min.css') }}">
     @yield('css')
     <script>
         var AIZ = AIZ || {};
@@ -94,10 +94,11 @@
     @yield('content')
 
     <!-- SCRIPTS -->
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
+    <script src="{{ static_asset('vendor-pinned/sweetalert2-11.26.28/sweetalert2.all.min.js') }}"></script>
     @include('auth.login_register_js')
 
     @yield('script')
 
+    @include('partials.turnstile')
 </body>
 </html>

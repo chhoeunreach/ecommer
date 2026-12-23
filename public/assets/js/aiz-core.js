@@ -2740,7 +2740,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && !searchContainer.classList.contains('d-none')) {
+        if (e.key === 'Escape' && searchContainer && !searchContainer.classList.contains('d-none')) {
             closeSearch();
         }
     });
@@ -3682,6 +3682,11 @@ $(document).ready(function() {
     $(document).on('submit', 'form', function (e) {
         var $form = $(this);
         if ($form.hasClass('no-loading') || $form.attr('target') === '_blank') {
+            return;
+        }
+        // AJAX forms stop the submit and manage their own buttons. Locking them
+        // here left every save button disabled after a validation error.
+        if (e.isDefaultPrevented()) {
             return;
         }
         

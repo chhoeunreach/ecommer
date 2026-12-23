@@ -83,7 +83,7 @@
     @if(get_setting('homepage_select') == 'kneayerng_v1')
     <link rel="stylesheet" href="{{ static_asset('assets/css/kneayerng-home.css?v=') }}{{ filemtime(public_path('assets/css/kneayerng-home.css')) }}">
     @endif
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <link rel="stylesheet" href="{{ static_asset('vendor-pinned/sweetalert2-11.26.28/sweetalert2.min.css') }}">
     <script>
         var AIZ = AIZ || {};
         AIZ.local = {
@@ -482,10 +482,6 @@
     </div>
 
 
-    @if (env("DEMO_MODE") == "On")
-        <!-- demo nav -->
-        @include('frontend.inc.demo_nav')
-    @endif
 
     <!-- cookies agreement -->
     @php
@@ -1669,56 +1665,6 @@
         }
     </script>
 
-    @if (env("DEMO_MODE") == "On")
-        <script>
-            var demoNav = document.querySelector('.aiz-demo-nav');
-            var menuBtn = document.querySelector('.aiz-demo-nav-toggler');
-            var lineOne = document.querySelector('.aiz-demo-nav-toggler .aiz-demo-nav-btn .line--1');
-            var lineTwo = document.querySelector('.aiz-demo-nav-toggler .aiz-demo-nav-btn .line--2');
-            var lineThree = document.querySelector('.aiz-demo-nav-toggler .aiz-demo-nav-btn .line--3');
-            menuBtn.addEventListener('click', () => {
-                toggleDemoNav();
-            });
-
-            function toggleDemoNav() {
-                // demoNav.classList.toggle('show');
-                demoNav.classList.toggle('shadow-none');
-                lineOne.classList.toggle('line-cross');
-                lineTwo.classList.toggle('line-fade-out');
-                lineThree.classList.toggle('line-cross');
-                if ($('.aiz-demo-nav-toggler').hasClass('show')) {
-                    $('.aiz-demo-nav-toggler').removeClass('show');
-                    demoHideOverlay();
-                }else{
-                    $('.aiz-demo-nav-toggler').addClass('show');
-                    demoShowOverlay();
-                }
-            }
-
-            $('.aiz-demos').click(function(e){
-                if (!e.target.closest('.aiz-demos .aiz-demo-content')) {
-                    toggleDemoNav();
-                }
-            });
-
-            function demoShowOverlay(){
-                $('.top-banner').removeClass('z-1035').addClass('z-1');
-                $('.top-navbar').removeClass('z-1035').addClass('z-1');
-                $('header').removeClass('z-1020').addClass('z-1');
-                $('.aiz-demos').addClass('show');
-            }
-
-            function demoHideOverlay(cls=null){
-                if($('.aiz-demos').hasClass('show')){
-                    $('.aiz-demos').removeClass('show');
-                    $('.top-banner').delay(800).removeClass('z-1').addClass('z-1035');
-                    $('.top-navbar').delay(800).removeClass('z-1').addClass('z-1035');
-                    $('header').delay(800).removeClass('z-1').addClass('z-1020');
-                }
-            }
-        </script>
-        
-    @endif
 
     @if (get_setting('header_element') == 5 || get_setting('header_element') == 6 || get_setting('header_element') == 10)
         <script>
@@ -1912,7 +1858,7 @@
     }
     </script>
 
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
+    <script src="{{ static_asset('vendor-pinned/sweetalert2-11.26.28/sweetalert2.all.min.js') }}"></script>
     @yield('script')
 
     <script>
@@ -1929,5 +1875,6 @@
         echo get_setting('footer_gtm_script');
     @endphp
 
+    @include('partials.turnstile')
 </body>
 </html>

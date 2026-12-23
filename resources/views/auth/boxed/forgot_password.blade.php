@@ -97,3 +97,4 @@
         </div>
     </section>
 </div>
+@include('partials.turnstile')

@@ -149,7 +149,7 @@ class PurchaseHistoryController extends Controller
             ]);
         }
 
-        $order = Order::findOrFail($id);
+        $order = Order::where('id', $id)->where('user_id', auth()->user()->id)->firstOrFail();
 
         $data['user_id'] = $user_id;
         foreach ($order->orderDetails as $key => $orderDetail) {

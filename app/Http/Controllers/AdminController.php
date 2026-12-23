@@ -607,6 +607,7 @@ class AdminController extends Controller
     Method for delete file
     */
     public function DeleteSitemapFile(Request $request){
+        abort_unless(is_string($request->file_name) && preg_match('/^sitemap_\d{14}\.xml$/', $request->file_name), 404);
 
         if(isset($request->file_name) && !empty($request->file_name)){
 
@@ -628,6 +629,7 @@ class AdminController extends Controller
     Method for download single file
     */
     public function DownloadSingleSitemapFile(Request $request){
+        abort_unless(is_string($request->file_name) && preg_match('/^sitemap_\d{14}\.xml$/', $request->file_name), 404);
 
         if(isset($request->file_name) && !empty($request->file_name)){
 

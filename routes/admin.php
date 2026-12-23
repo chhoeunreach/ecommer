@@ -103,7 +103,29 @@ Route::controller(UpdateController::class)->middleware(['auth', 'admin'])->group
     Route::post('/purchase_code', 'purchase_code')->name('update.code');
 });
 
+// IP firewall (super admin only, enforced in the controller)
+Route::controller(\App\Http\Controllers\Admin\SecurityIpController::class)
+    ->prefix('admin/security/ip-firewall')
+    ->middleware(['auth', 'admin', 'prevent-back-history'])
+    ->group(function () {
+        Route::get('/', 'index')->name('security.ip.index');
+        Route::post('/unblock', 'unblock')->name('security.ip.unblock');
+        Route::post('/allow', 'allow')->name('security.ip.allow');
+        Route::delete('/allow/{allow}', 'disallow')->name('security.ip.disallow');
+    });
+
 Route::get('/admin', [AdminController::class, 'admin_dashboard'])->name('admin.dashboard')->middleware(['auth', 'admin', 'prevent-back-history']);
+// Two-factor authentication for admin/staff (outside the 'admin' middleware, which enforces it).
+Route::controller(\App\Http\Controllers\Admin\TwoFactorController::class)
+    ->prefix('admin-2fa')
+    ->middleware(['auth', 'prevent-back-history'])
+    ->group(function () {
+        Route::get('/setup', 'setup')->name('admin.2fa.setup');
+        Route::post('/setup', 'confirm')->name('admin.2fa.confirm');
+        Route::get('/challenge', 'challenge')->name('admin.2fa.challenge');
+        Route::post('/challenge', 'verify')->name('admin.2fa.verify');
+    });
+
 Route::group(['prefix' => 'admin', 'middleware' => ['auth', 'admin', 'prevent-back-history']], function () {
 
     Route::controller(PosConnectorController::class)->group(function () {
@@ -981,9 +1003,7 @@ Route::group(['prefix' => 'admin', 'middleware' => ['auth', 'admin', 'prevent-ba
 
     Route::view('/system/update', 'backend.system.update')->name('system_update');
     Route::view('/system/server-status', 'backend.system.server_status')->name('system_server');
-    Route::view('/system/import-demo-data', 'backend.system.import_demo_data')->name('import_demo_data');
 
-    Route::post('/import-data', [BusinessSettingsController::class, 'import_data'])->name('import_data');
 
     // uploaded files
     Route::resource('/uploaded-files', AizUploadController::class)->except(['destroy']);

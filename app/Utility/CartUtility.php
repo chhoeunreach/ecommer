@@ -67,7 +67,8 @@ class CartUtility
                 $price -= $product->discount;
             }
         }
-        return $price;
+        // A discount larger than the price must never make it negative.
+        return max(0, $price);
     }
 
     public static function tax_calculation($product, $price)

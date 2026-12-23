@@ -495,7 +495,7 @@ class ProductController extends Controller
             // Add draft-specific fields
             $productData['published'] = 0;
             $productData['draft'] = 1;
-            $productData['name'] = $productData['name'] ? $productData['name']:'Draft  Product';
+            $productData['name'] = $productData['name'] ? $productData['name']:'Draft Product';
             $productData['unit_price'] = $productData['unit_price'] ?? 0.0;
             $productData['current_stock'] = $productData['current_stock'] ?? 0;
             $productData['qty'] = $productData['qty'] ?? 0;
@@ -560,7 +560,7 @@ class ProductController extends Controller
                     'lang' => env('DEFAULT_LANGUAGE', 'en')
                 ],
                 [
-                    'name' => $request->name,
+                    'name' => $productData['name'],
                     'unit' => $request->unit,
                     'description' => $request->description
                 ]
@@ -584,7 +584,7 @@ class ProductController extends Controller
 
             return response()->json([
                 'success' => false,
-                'message' => translate('Failed to save draft: ') . $e->getMessage(),
+                'message' => translate('The draft could not be saved. Please try again.'),
             ], 500);
         }
     }
@@ -832,7 +832,7 @@ class ProductController extends Controller
         // flash(translate('Product has been updated successfully'))->success();
         Artisan::call('view:clear');
         Artisan::call('cache:clear');
-        $redirrect_url = 'products.all';
+        $redirrect_url = route('products.all');
 
         if($request->source=='all'){
             $redirrect_url = route('products.' . $request->source);
@@ -1155,6 +1155,11 @@ class ProductController extends Controller
 
     public function sku_combination(Request $request)
     {
+        // The create page lists variants as compact rows, grouped by color.
+        if ($request->variant_layout === 'rows') {
+            return view('backend.product.products.variant_groups');
+        }
+
         $options = array();
         if ($request->has('colors_active') && $request->has('colors') && count($request->colors) > 0) {
             $colors_active = 1;

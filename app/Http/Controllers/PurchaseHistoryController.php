@@ -43,6 +43,7 @@ class PurchaseHistoryController extends Controller
     public function purchase_history_details($id)
     {
         $order = Order::findOrFail(decrypt($id));
+        abort_unless((int) $order->user_id === (int) Auth::id(), 404);
         if (env('DEMO_MODE') != 'On') {
             $order->delivery_viewed = 1;
             $order->payment_status_viewed = 1;
@@ -122,6 +123,7 @@ class PurchaseHistoryController extends Controller
         }
 
         $order = Order::findOrFail(decrypt($id));
+        abort_unless((int) $order->user_id === (int) $user_id, 404);
         $success_msgs = [];
         $failed_msgs = [];
         $data['user_id'] = $user_id;

@@ -78,6 +78,7 @@ yarn-error.log*
 /public/assets/*
 !/public/assets/css/
 /public/assets/css/*
+!/public/assets/css/product-form.css
 !/public/assets/css/kneayerng-home.css
 !/public/assets/css/product-details-v2.css
 !/public/assets/css/category-listing.css
@@ -102,3 +103,9 @@ yarn-error.log*
 /data/
 security_quarantine/
 docs/audit/
+
+# Database dumps must never be committed (they contain customer data and password hashes)
+/test_db.sql
+/shop.sql
+/public/demo.sql
+*.sql.gz

@@ -72,7 +72,26 @@ class InstamojoController extends Controller
         }
 
         $payment = json_encode($response);
-        return redirect( url("api/v2/online-pay/success?payment_type=$request->payment_type&order_id=$request->order_id&amount=$request->amount&package_id=$request->package_id&payment_details=$payment"));
+        $paid = (float) ($response['amount'] ?? $response['payments'][0]['amount'] ?? 0);
+        $type = $request->payment_type;
+        $expected = match ($type) {
+            'cart_payment' => \App\Models\CombinedOrder::find($request->order_id)?->grand_total,
+            'order_re_payment' => \App\Models\Order::find($request->order_id)?->grand_total,
+            default => null,
+        };
+        // Only orders are completed here; the old flow could not credit wallets/packages safely.
+        if ($expected === null || $paid + 0.01 < (float) $expected) {
+            \Illuminate\Support\Facades\Log::channel('security')->warning('Instamojo payment rejected', [
+                'payment_type' => $type, 'order_id' => $request->order_id, 'paid' => $paid, 'expected' => $expected,
+            ]);
+            return redirect(url("api/v2/online-pay/failed"))->with('errors', translate('Payment Failed'));
+        }
+        if ($type === 'cart_payment') {
+            checkout_done($request->order_id, $payment);
+        } else {
+            order_re_payment_done($request->order_id, 'Instamojo', $payment);
+        }
+        return redirect(url("api/v2/online-pay/done"));
 
     }
 }

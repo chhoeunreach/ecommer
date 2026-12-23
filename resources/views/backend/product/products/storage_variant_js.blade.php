@@ -55,9 +55,10 @@ function add_new_fixed_attribute_value(attributeId, label, fieldPrefix) {
     $('body').addClass('body-no-scroll');
     $('#new_fixed_attribute_value').trigger('focus');
 
+    // Always drop the digits-only rule first, or it would also erase a country or condition.
+    $(document).off('input.fixedAttributeValueDigitsOnly');
     if (isStorage) {
         $(document)
-            .off('input.fixedAttributeValueDigitsOnly')
             .on('input.fixedAttributeValueDigitsOnly', '#new_fixed_attribute_value', function () {
                 var digits = this.value.replace(/[^0-9]/g, '');
                 if (digits !== this.value) {
@@ -106,6 +107,7 @@ function add_new_fixed_attribute_value(attributeId, label, fieldPrefix) {
                             }
                         }
                     });
+                    $(document).trigger('fixed-attribute-value-added', [fieldPrefix, displayValue]);
                     closeglobalRightOffcanvas();
                     AIZ.plugins.notify('success', '{{ translate("Value added") }}');
                 },
@@ -181,7 +183,14 @@ $(document)
         var $pending = $('#pending_storage_rows').empty();
 
         values.forEach(function (storageValue, idx) {
-            var newRowKey = fieldKey + '_s' + (existingCount + idx + 1);
+            // Skip keys still in use: after an option is deleted, count-based keys
+            // can repeat and two options would overwrite each other.
+            var rowNumber = existingCount + idx + 1;
+            var newRowKey = fieldKey + '_s' + rowNumber;
+            while ($card.find('.variant-column-' + newRowKey).length || $pending.find('[value="' + newRowKey + '"]').length) {
+                rowNumber += 1;
+                newRowKey = fieldKey + '_s' + rowNumber;
+            }
             $('<input>', {type: 'hidden', name: 'storage_rows_' + fieldKey + '[]', value: newRowKey}).appendTo($pending);
             $('<input>', {type: 'hidden', name: 'storage_' + newRowKey + '[]', value: storageValue}).appendTo($pending);
         });

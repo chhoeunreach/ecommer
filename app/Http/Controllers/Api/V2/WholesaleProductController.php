@@ -24,8 +24,11 @@ class WholesaleProductController extends Controller
         if ($request->type != null) {
             $var = explode(",", $request->type);
             $col_name = $var[0];
-            $query = $var[1];
-            $products = $products->orderBy($col_name, $query);
+            $query = strtolower($var[1] ?? 'desc') === 'asc' ? 'asc' : 'desc';
+            // Public endpoint: only allow known sort columns.
+            if (in_array($col_name, ['unit_price', 'created_at', 'num_of_sale', 'rating', 'name'], true)) {
+                $products = $products->orderBy($col_name, $query);
+            }
         }
         if ($request->search != null) {
             $products = $products

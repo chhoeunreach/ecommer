@@ -44,6 +44,7 @@
         "myfatoorah/laravel-package": "^2.2",
         "niklasravnsborg/laravel-pdf": "^4.1",
         "paypal/paypal-checkout-sdk": "dev-master",
+        "pragmarx/google2fa": "^8.0",
         "predis/predis": "^2.1",
         "psr/log": "^2.0",
         "razorpay/razorpay": "2.*",

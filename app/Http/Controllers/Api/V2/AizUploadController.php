@@ -56,7 +56,7 @@ class AizUploadController extends Controller
             "jpg" => "image",
             "jpeg" => "image",
             "png" => "image",
-            "svg" => "image",
+            // "svg" removed: not sanitized on this endpoint (stored XSS risk)
             "webp" => "image",
             "gif" => "image",
             "mp4" => "video",
@@ -67,7 +67,7 @@ class AizUploadController extends Controller
             "avi" => "video",
             "mov" => "video",
             "flv" => "video",
-            "swf" => "video",
+            // "swf" removed (obsolete, unsafe)
             "mkv" => "video",
             "wmv" => "video",
             "wma" => "audio",
@@ -82,7 +82,7 @@ class AizUploadController extends Controller
             "docx" => "document",
             "pdf" => "document",
             "csv" => "document",
-            "xml" => "document",
+            // "xml" removed (stored XSS risk)
             "ods" => "document",
             "xlr" => "document",
             "xls" => "document",

@@ -41,7 +41,7 @@ class StripeController extends Controller
             $amount = round($combined_order->grand_total * 100);
         } elseif ($request->payment_type == 'order_re_payment') {
             $order = Order::findOrFail($request->order_id);
-            $amount = round($order->grand_total);
+            $amount = round($order->grand_total * 100);
         } elseif ($request->payment_type == 'wallet_payment') {
             $amount = round($request->amount * 100);
         } elseif ($request->payment_type == 'customer_package_payment') {

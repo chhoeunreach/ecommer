@@ -88,15 +88,6 @@
                 </button>
             </form>
 
-            @if (env('DEMO_MODE') == 'On')
-                <div class="adm-login__demo">
-                    <div>
-                        <strong>admin@example.com</strong>
-                        <span>123456</span>
-                    </div>
-                    <button type="button" onclick="autoFillAdmin()">{{ translate('Copy') }}</button>
-                </div>
-            @endif
         </section>
     </div>
 </div>

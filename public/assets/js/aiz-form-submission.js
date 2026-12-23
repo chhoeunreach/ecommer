@@ -6,11 +6,16 @@ $(document).ready(function() {
         
         var form = $(this);
         var formData = new FormData(this);
-        var clickedButton = $(document.activeElement);
+        // Use the real submitter: document.activeElement is the text field when
+        // Enter is pressed, and is not the button at all in Safari.
+        var submitter = e.originalEvent && e.originalEvent.submitter;
+        var clickedButton = $(submitter || document.activeElement);
+        var redirecting = false;
         var actionType = clickedButton.data('action') || clickedButton.val() || '';
         var submitBtn =actionType ? form.find('button[data-action="' + actionType + '"]') : form.find('button[type="submit"]');
         var originalBtnText = submitBtn.html();
-        submitBtn.prop('disabled', true).html('<i class="las la-spinner la-spin"></i> ' + AIZ.local.saving + '...');
+        var allBtns = form.find('button[type="submit"], .action-btn').prop('disabled', true);
+        submitBtn.html('<i class="las la-spinner la-spin"></i> ' + AIZ.local.saving + '...');
         if (actionType) {
             formData.append('button', actionType);
         }
@@ -34,6 +39,7 @@ $(document).ready(function() {
                         savedClearTempdata();
                     }
                     if (response.redirect) {
+                        redirecting = true;
                         setTimeout(function() {
                             window.location.href = response.redirect;
                         }, 1000);
@@ -45,14 +51,16 @@ $(document).ready(function() {
             error: function(xhr) {
                 if (xhr.status === 422) {
                     var errors = xhr.responseJSON.errors;
-                    submitBtn.prop('disabled', false).html(originalBtnText);
                     displayValidationErrors(errors);
                 } else {
                     AIZ.plugins.notify('danger', AIZ.local.error_occured_while_processing);
                 }
             },
             complete: function() {
-                submitBtn.prop('disabled', false).html(originalBtnText);
+                // Stay disabled while redirecting, so a second click cannot save twice.
+                if (redirecting) return;
+                allBtns.prop('disabled', false);
+                submitBtn.html(originalBtnText);
             }
         });
     });
@@ -150,7 +158,7 @@ function showValid(input) {
 // Dynamic validation on input fields
 $(document).on('input', '#aizSubmitForm input, #aizSubmitForm textarea, #aizSubmitForm select', function() {
     var input = $(this);
-    var value = input.val().trim();
+    var value = [].concat(input.val() || '').join(',').trim(); // multi-selects return an array
     var type = input.attr('type');
 
     // Required validation

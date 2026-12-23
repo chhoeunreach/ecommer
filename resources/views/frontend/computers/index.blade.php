@@ -72,8 +72,12 @@
 
                             <div class="computer-catalog-card__footer">
                                 <div class="computer-catalog-card__price">
+                                    @if($discountedPrice > 0)
                                     <span>{{ single_price($discountedPrice) }}</span>
                                     @if($rawPrice != $discountedPrice)<del>{{ single_price($rawPrice) }}</del>@endif
+                                    @else
+                                    <span>{{ translate('Contact us for price') }}</span>
+                                    @endif
                                 </div>
                                 <a href="{{ route('computers.show', $computer->id) }}" class="computer-catalog-card__action">
                                     <span>{{ translate('View details') }}</span><i class="las la-arrow-right" aria-hidden="true"></i>

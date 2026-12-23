@@ -702,25 +702,6 @@ class BusinessSettingsController extends Controller
         return back();
     }
 
-    public function import_data(Request $request)
-    {
-        if (env("DEMO_MODE") == "On") {
-            flash(translate('Demo data import will not work in demo site'))->error();
-            return back();
-        }
-
-        // import sql
-        $sql_path = base_path('public/demo.sql');
-        DB::unprepared(file_get_contents($sql_path));
-
-        // extract images
-        $zip = new ZipArchive;
-        $zip->open(base_path('public/uploads.zip'));
-        \App\Utility\ZipUtility::safeExtract($zip, 'public/uploads/all/', true);
-        flash(translate('Demo data uploaded successfully'))->success();
-        return redirect()->back();
-    }
-
     public function stateBasedShippingSettings(Request $request)
     {
         $business_settings = BusinessSetting::where('type', 'has_state')->first();

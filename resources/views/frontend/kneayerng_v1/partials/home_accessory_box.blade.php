@@ -51,5 +51,8 @@
                 @endif
             </div>
         </div>
+        <a href="{{ $product_url }}" class="ky-accessory-cta d-md-none" aria-label="{{ translate('View details') }}: {{ $accessory->name }}">
+            <span>{{ translate('View details') }}</span><i class="las la-arrow-right" aria-hidden="true"></i>
+        </a>
     </div>
 </div>

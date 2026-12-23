@@ -21,7 +21,7 @@ RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local
     mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/testing storage/framework/views storage/logs storage/debugbar bootstrap/cache public/uploads public/logs && \
     chmod -R 775 storage bootstrap/cache public/uploads public/logs && \
     composer install --no-dev --no-interaction --optimize-autoloader && \
-    ./vendor/bin/rr get-binary --no-interaction
+    php -d memory_limit=1G ./vendor/bin/rr get-binary --no-interaction
 
 RUN printf "# Managed by Kubernetes env vars - see deployment-active-commerce.yaml. Do not put secrets here.\n" > /var/www/.env && \
     chown www-data:www-data /var/www/.env && \
