@@ -67,19 +67,6 @@
                                 <button type="submit" class="btn btn-primary btn-block fw-700 fs-14 rounded-4">{{  translate('Login') }}</button>
                             </div>
                         </form>
-                        @if (env("DEMO_MODE") == "On")
-                            <div class="mt-4">
-                                <table class="table table-bordered">
-                                    <tbody>
-                                        <tr>
-                                            <td>deliveryboy@example.com</td>
-                                            <td>123456</td>
-                                            <td><button class="btn btn-info btn-xs" onclick="autoFill()">{{ translate('Copy') }}</button></td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        @endif
                     </div>
                 </div>
             </div>
@@ -92,10 +79,6 @@
 
 @section('script')
     <script type="text/javascript">
-        function autoFill(){
-            $('#email').val('deliveryboy@example.com');
-            $('#password').val('123456');
-        }
     </script>
 
      @if(get_setting('google_recaptcha') == 1 && get_setting('recaptcha_delivery_boy_login') == 1)

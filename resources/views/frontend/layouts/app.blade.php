@@ -1929,5 +1929,6 @@
         echo get_setting('footer_gtm_script');
     @endphp
 
+    @include('partials.turnstile')
 </body>
 </html>

@@ -99,5 +99,6 @@
 
     @yield('script')
 
+    @include('partials.turnstile')
 </body>
 </html>

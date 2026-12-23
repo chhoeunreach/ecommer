@@ -78,12 +78,6 @@
                             </button>
                         </form>
 
-                        <!-- DEMO MODE -->
-                        @if (env("DEMO_MODE") == "On")
-                            <div class="mt-3 mb-3">
-                                <button class="btn btn-outline-secondary btn-block btn-sm" onclick="autoFillCustomer()">{{ translate('Copy Demo Credentials') }}</button>
-                            </div>
-                        @endif
 
                         <!-- Social Login -->
                         @if(google_login_ready() || get_setting('facebook_login') == 1 || get_setting('twitter_login') == 1 || get_setting('apple_login') == 1)

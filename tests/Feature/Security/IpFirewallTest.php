@@ -209,6 +209,7 @@ class IpFirewallTest extends TestCase
         }
 
         $admin = User::where('user_type', 'admin')->firstOrFail();
+        $this->withSession([\App\Services\Security\TwoFactor::SESSION_KEY => $admin->id]);
         $this->actingAs($admin)->fromIp(self::OTHER)->get(route('security.ip.index'))
             ->assertOk()->assertSee(self::ATTACKER);
         $this->actingAs($admin)->fromIp(self::OTHER)
@@ -219,6 +220,7 @@ class IpFirewallTest extends TestCase
             'name' => 'Staff test', 'email' => 'staff-' . uniqid() . '@test.local',
             'password' => bcrypt('x'), 'user_type' => 'staff', 'email_verified_at' => now(),
         ]);
+        $this->withSession([\App\Services\Security\TwoFactor::SESSION_KEY => $staff->id]);
         $this->actingAs($staff)->fromIp(self::OTHER)->get(route('security.ip.index'))->assertForbidden();
     }
 }

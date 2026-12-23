@@ -115,6 +115,17 @@ Route::controller(\App\Http\Controllers\Admin\SecurityIpController::class)
     });
 
 Route::get('/admin', [AdminController::class, 'admin_dashboard'])->name('admin.dashboard')->middleware(['auth', 'admin', 'prevent-back-history']);
+// Two-factor authentication for admin/staff (outside the 'admin' middleware, which enforces it).
+Route::controller(\App\Http\Controllers\Admin\TwoFactorController::class)
+    ->prefix('admin-2fa')
+    ->middleware(['auth', 'prevent-back-history'])
+    ->group(function () {
+        Route::get('/setup', 'setup')->name('admin.2fa.setup');
+        Route::post('/setup', 'confirm')->name('admin.2fa.confirm');
+        Route::get('/challenge', 'challenge')->name('admin.2fa.challenge');
+        Route::post('/challenge', 'verify')->name('admin.2fa.verify');
+    });
+
 Route::group(['prefix' => 'admin', 'middleware' => ['auth', 'admin', 'prevent-back-history']], function () {
 
     Route::controller(PosConnectorController::class)->group(function () {

@@ -48,6 +48,7 @@ return [
             ['POST', 'checkout/apply-coupon-code'],
             ['POST', 'preorder/apply-coupon-code'],
             ['POST', 'subscribers'],
+            ['POST', 'admin-2fa/*'],
             ['POST', 'send-otp-update-email'],
             ['POST', 'api/v2/auth/login'],
             ['POST', 'api/v2/auth/signup'],
@@ -88,6 +89,20 @@ return [
         'enabled' => true,
         'host_suffixes' => ['.googlebot.com', '.google.com', '.googleusercontent.com'],
         'cache_hours' => 24,
+    ],
+
+    /*
+    | Cloudflare Turnstile on login, registration and password reset. Off until
+    | both keys are set in .env. Verified on the server by
+    | App\Http\Middleware\VerifyTurnstile for POSTs to these paths; the widget
+    | is added to every matching form by resources/views/partials/turnstile.blade.php.
+    */
+    'turnstile' => [
+        'site_key' => env('TURNSTILE_SITE_KEY'),
+        'secret_key' => env('TURNSTILE_SECRET_KEY'),
+        'verify_url' => 'https://challenges.cloudflare.com/turnstile/v0/siteverify',
+        'timeout' => 5,
+        'paths' => ['login', 'register', 'password/email', 'users/login/cart'],
     ],
 
     /*
@@ -136,4 +151,14 @@ return [
         '2a06:98c0::/29',
         '2c0f:f248::/32',
     ],
+
+    /*
+    | Two-factor authentication (TOTP) for admin and staff.
+    | Rollback: SECURITY_2FA_ENFORCE=false (admins can log in without a code).
+    */
+    'two_factor' => [
+        'enforce' => env('SECURITY_2FA_ENFORCE', true),
+        'issuer' => env('SECURITY_2FA_ISSUER', 'Kneayerng VIP Phone Shop'),
+    ],
+
 ];
