@@ -102,3 +102,9 @@ yarn-error.log*
 /data/
 security_quarantine/
 docs/audit/
+
+# Database dumps must never be committed (they contain customer data and password hashes)
+/test_db.sql
+/shop.sql
+/public/demo.sql
+*.sql.gz

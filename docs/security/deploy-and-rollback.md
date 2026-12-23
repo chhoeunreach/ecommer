@@ -71,3 +71,26 @@ Migration ថ្មីគ្រាន់តែបន្ថែម table/column �
 `php artisan migrate:rollback --step=2` (នឹងលុប table IP firewall និង column 2FA)។
 
 **ឃ. Database**: restore ពី backup ដែលបានធ្វើមុន deploy។
+
+## ប្តូរ link kneayerng.com → kneayerngvipphoneshop.com.kh (DB production)
+
+បានធ្វើរួចលើ DB local (1 row: `business_settings` id 114 `header_menu_links`)។ នៅលើ production សូម **backup ជាមុន** ហើយមើលបញ្ជីសិន៖
+
+```sql
+-- 1) មើលថា row ណាខ្លះនឹងត្រូវកែ (មិនកែអ្វីទេ)
+SELECT id, type, LEFT(value, 300) FROM business_settings
+ WHERE value LIKE '%kneayerng.com%' AND value NOT LIKE '%kneayerngvipphoneshop%';
+
+-- 2) Backup row ទាំងនោះ
+CREATE TABLE business_settings_backup_20261223 AS
+  SELECT * FROM business_settings WHERE value LIKE '%kneayerng.com%';
+
+-- 3) កែ ("kneayerngvipphoneshop.com.kh" មិនមាន "kneayerng.com" នៅខាងក្នុង ដូច្នេះមិនកែជាន់គ្នាទេ)
+UPDATE business_settings
+   SET value = REPLACE(value, 'kneayerng.com', 'kneayerngvipphoneshop.com.kh')
+ WHERE id IN (SELECT id FROM business_settings_backup_20261223);
+```
+បន្ទាប់មករត់ `php artisan cache:clear`។ ត្រឡប់វិញ:
+`UPDATE business_settings b JOIN business_settings_backup_20261223 o ON o.id=b.id SET b.value=o.value;`
+
+បើ table ផ្សេងទៀតមាន link (ឧ. `pages.content`, `products.description`) សូមរត់ SELECT ស្រដៀងគ្នាជាមុនសិន។
