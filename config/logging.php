@@ -45,6 +45,14 @@ return [
             'level' => 'debug',
         ],
 
+        // IP blocks and rate-limit events. Never contains request input.
+        'security' => [
+            'driver' => 'daily',
+            'path' => storage_path('logs/security.log'),
+            'level' => 'info',
+            'days' => 90,
+        ],
+
         'daily' => [
             'driver' => 'daily',
             'path' => storage_path('logs/laravel.log'),

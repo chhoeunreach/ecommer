@@ -8,20 +8,29 @@ use Illuminate\Http\Middleware\TrustProxies as Middleware;
 class TrustProxies extends Middleware
 {
     /**
-     * The trusted proxies for this application.
+     * Only our own proxies (Cloudflare Tunnel, nginx ingress, docker, all on
+     * private addresses) and Cloudflare's edge are trusted for X-Forwarded-*.
      *
-     * Trusts all proxies ('*') -- the pod is only reachable through the
-     * internal cluster network via nginx-ingress (itself only reachable via
-     * the Cloudflare tunnel), never directly from the internet. Without
-     * this, Laravel ignores X-Forwarded-Proto entirely and treats every
-     * request as plain HTTP even though it arrived as HTTPS, so url()/
-     * route() generate http:// links -- which browsers block as mixed
-     * content on an https:// page (breaks AJAX-loaded homepage sections,
-     * cart, search, etc).
+     * This used to be '*'. That kept X-Forwarded-Proto working (https links,
+     * no mixed content), but it also let any visitor choose their own IP by
+     * sending X-Forwarded-For, which would defeat IP rate limiting. Private
+     * ranges still cover the ingress hop, so HTTPS detection is unchanged.
+     * If the ingress turns out to use another range, add it with
+     * SECURITY_TRUSTED_PROXIES; "*" there restores the old behaviour.
      *
-     * @var array|string
+     * @var array|string|null
      */
-    protected $proxies = '*';
+    protected $proxies;
+
+    protected function proxies()
+    {
+        $trusted = config('security.trusted_proxies', []);
+        if (in_array('*', $trusted, true)) {
+            return '*';
+        }
+
+        return array_values(array_unique(array_merge($trusted, config('security.cloudflare_ranges', []))));
+    }
 
     /**
      * The headers that should be used to detect proxies.
