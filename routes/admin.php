@@ -1003,9 +1003,7 @@ Route::group(['prefix' => 'admin', 'middleware' => ['auth', 'admin', 'prevent-ba
 
     Route::view('/system/update', 'backend.system.update')->name('system_update');
     Route::view('/system/server-status', 'backend.system.server_status')->name('system_server');
-    Route::view('/system/import-demo-data', 'backend.system.import_demo_data')->name('import_demo_data');
 
-    Route::post('/import-data', [BusinessSettingsController::class, 'import_data'])->name('import_data');
 
     // uploaded files
     Route::resource('/uploaded-files', AizUploadController::class)->except(['destroy']);

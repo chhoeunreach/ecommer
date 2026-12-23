@@ -14,7 +14,6 @@ use App\Http\Controllers\ConversationController;
 use App\Http\Controllers\CurrencyController;
 use App\Http\Controllers\CustomerPackageController;
 use App\Http\Controllers\CustomerProductController;
-use App\Http\Controllers\DemoController;
 use App\Http\Controllers\FaviconController;
 use App\Http\Controllers\FollowSellerController;
 use App\Http\Controllers\HomeController;
@@ -65,19 +64,6 @@ use Illuminate\Support\Facades\Route;
   |
  */
 
-// One-off data migration scripts: admin only (were publicly reachable).
-Route::controller(DemoController::class)->middleware(['auth', 'admin'])->group(function () {
-    Route::get('/demo/cron_1', 'cron_1');
-    Route::get('/demo/cron_2', 'cron_2');
-    Route::get('/convert_assets', 'convert_assets');
-    Route::get('/convert_category', 'convert_category');
-    Route::get('/convert_tax', 'convertTaxes');
-    Route::get('/set-category', 'setCategoryToProductCategory');
-    Route::get('/insert_product_variant_forcefully', 'insert_product_variant_forcefully');
-    Route::get('/update_seller_id_in_orders/{id_min}/{id_max}', 'update_seller_id_in_orders');
-    Route::get('/migrate_attribute_values', 'migrate_attribute_values');
-});
-
 Route::get('/refresh-csrf', function () {
     return csrf_token();
 });
@@ -93,7 +79,7 @@ Route::controller(AizUploadController::class)->group(function () {
     Route::get('/aiz-uploader/download/{id}', 'attachment_download')->name('download_attachment');
 });
 
-Route::group(['middleware' => ['prevent-back-history','handle-demo-login']], function () {
+Route::group(['middleware' => ['prevent-back-history']], function () {
     Auth::routes(['reset' => false, 'verify' => false]);
     Route::get('/password/reset', [App\Http\Controllers\Auth\ForgotPasswordController::class, 'showLinkRequestForm'])->name('password.request');
     Route::post('/password/email', [App\Http\Controllers\Auth\ForgotPasswordController::class, 'sendResetLinkEmail'])->name('password.email');
@@ -107,7 +93,6 @@ Route::controller(LoginController::class)->group(function () {
     //Apple Callback
     Route::post('/apple-callback', 'handleAppleCallback');
     Route::get('/account-deletion', 'account_deletion')->name('account_delete');
-    Route::get('/handle-demo-login', 'handle_demo_login')->name('handleDemoLogin');
 });
 
 Route::controller(VerificationController::class)->group(function () {
@@ -115,7 +100,7 @@ Route::controller(VerificationController::class)->group(function () {
     Route::get('/verification-confirmation/{code}', 'verification_confirmation')->name('email.verification.confirmation');
 });
 
-Route::resource('shops', ShopController::class)->middleware('handle-demo-login');
+Route::resource('shops', ShopController::class);
 Route::controller(ShopController::class)->group(function () {
     Route::get('/shop/registration/verification', 'verifyRegEmailorPhone')->name('shop-reg.verification');
     Route::post('/shop/registration/verification-code-send', 'sendRegVerificationCode')->name('shop-reg.verification_code_send');
@@ -131,11 +116,11 @@ Route::controller(HomeController::class)->group(function () {
     Route::get('/email-change/callback', 'email_change_callback')->name('email_change.callback');
     Route::post('/password/reset/email/submit', 'reset_password_with_code')->name('password.update');
 
-    Route::get('/users/login', 'login')->name('user.login')->middleware('handle-demo-login');
-    Route::get('/seller/login', 'login')->name('seller.login')->middleware('handle-demo-login');
-    Route::get('/deliveryboy/login', 'login')->name('deliveryboy.login')->middleware('handle-demo-login');
-    Route::get('/users/registration', 'registration')->name('user.registration')->middleware('handle-demo-login')->middleware('portfolio-view');
-    Route::post('/users/login/cart', 'cart_login')->name('cart.login.submit')->middleware('handle-demo-login');
+    Route::get('/users/login', 'login')->name('user.login');
+    Route::get('/seller/login', 'login')->name('seller.login');
+    Route::get('/deliveryboy/login', 'login')->name('deliveryboy.login');
+    Route::get('/users/registration', 'registration')->name('user.registration')->middleware('portfolio-view');
+    Route::post('/users/login/cart', 'cart_login')->name('cart.login.submit');
 
     //Home Page
     Route::get('/', 'index')->name('home');

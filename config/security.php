@@ -186,9 +186,4 @@ return [
         ]),
     ],
 
-    /*
-    | POST admin/import-data wipes the database with public/demo.sql. Keep false.
-    */
-    'allow_demo_import' => env('SECURITY_ALLOW_DEMO_IMPORT', false),
-
 ];

@@ -88,15 +88,16 @@ class AccessControlTest extends TestCase
         $response->assertJson(['result' => false]);
     }
 
-    public function test_demo_import_is_disabled_for_staff_and_admin(): void
+    public function test_demo_code_is_gone(): void
     {
-        $staff = $this->makeUser('staff');
-        $this->withSession([TwoFactor::SESSION_KEY => $staff->id])
-            ->actingAs($staff)->post('/admin/import-data')->assertForbidden();
-
         $admin = $this->makeUser('admin');
-        $this->withSession([TwoFactor::SESSION_KEY => $admin->id])
-            ->actingAs($admin)->post('/admin/import-data')->assertForbidden();
+        $this->withSession([TwoFactor::SESSION_KEY => $admin->id])->actingAs($admin);
+
+        $this->post('/admin/import-data')->assertNotFound();
+        $this->get('/admin/system/import-demo-data')->assertNotFound();
+        $this->get('/demo/cron_1')->assertNotFound();
+        $this->get('/convert_assets')->assertNotFound();
+        $this->assertFalse(\Illuminate\Support\Facades\Route::has('handleDemoLogin'));
     }
 
     public function test_xml_upload_is_rejected(): void
