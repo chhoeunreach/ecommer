@@ -93,7 +93,7 @@ class AizUploadController extends Controller
             "avi" => "video",
             "mov" => "video",
             "flv" => "video",
-            "swf" => "video",
+            // "swf" removed: Flash is obsolete and unsafe.
             "mkv" => "video",
             "wmv" => "video",
             "glb" => "model",
@@ -110,7 +110,7 @@ class AizUploadController extends Controller
             "docx" => "document",
             "pdf" => "document",
             "csv" => "document",
-            "xml" => "document",
+            // "xml" removed: XML/XHTML served from our domain can run scripts (stored XSS).
             "ods" => "document",
             "xlr" => "document",
             "xls" => "document",

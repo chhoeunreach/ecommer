@@ -20,7 +20,6 @@ class VerifyCsrfToken extends Middleware
      */
     protected $except = [
         '/sslcommerz*',
-        '/config_content',
         '/paytm*',
         '/payhere*',
         '/stripe*',
@@ -31,12 +30,10 @@ class VerifyCsrfToken extends Middleware
         '/bkash*',
         'api/v2/bkash*',
         '/aamarpay*',
-        '/mock_payments',
         '/apple-callback',
         '/lnmo*',
         '/rozer*',
         '/phonepe*',
-        '/import-data',
         'cyber-source/*'
     ];
 }

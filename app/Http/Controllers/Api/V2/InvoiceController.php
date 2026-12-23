@@ -97,6 +97,12 @@ class InvoiceController extends Controller
         $config = [];
 
         $order = Order::findOrFail($id);
+        $user = auth()->user();
+        abort_unless($user && (
+            in_array($user->user_type, ['admin', 'staff'], true)
+            || (int) $order->user_id === (int) $user->id
+            || (int) $order->seller_id === (int) $user->id
+        ), 404);
         return PDF::loadView('backend.invoices.invoice', [
             'order' => $order,
             'font_family' => $font_family,

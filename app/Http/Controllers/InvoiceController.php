@@ -104,6 +104,7 @@ class InvoiceController extends Controller
         $config = [];
 
         $order = Order::findOrFail($id);
+        $this->authorizeOrderAccess($order);
         if (in_array(auth()->user()->user_type, ['admin','staff']) || in_array(auth()->id(), [$order->user_id, $order->seller_id])) {
             return PDF::loadView('backend.invoices.invoice', [
                 'order' => $order,
@@ -120,6 +121,7 @@ class InvoiceController extends Controller
     public function invoice_print($id)
     {
         $order = Order::findOrFail($id);
+        $this->authorizeOrderAccess($order);
 
         // You may want to apply the same font logic here too if needed
         $language_code = Session::get('locale', Config::get('app.locale'));
@@ -243,6 +245,7 @@ class InvoiceController extends Controller
     public function thermal_invoice_download($id)
     {
         $order = Order::findOrFail($id);
+        $this->authorizeOrderAccess($order);
 
         if (Session::has('currency_code')) {
             $currency_code = Session::get('currency_code');
@@ -381,6 +384,7 @@ class InvoiceController extends Controller
     public function invoice_printer($id)
     {
         $order = Order::findOrFail($id);
+        $this->authorizeOrderAccess($order);
 
         if (Session::has('currency_code')) {
             $currency_code = Session::get('currency_code');
@@ -533,5 +537,18 @@ class InvoiceController extends Controller
             flash(translate("No invoices generated."))->error();
             return redirect()->back();
         }
+    }
+
+    /**
+     * Only the customer who placed the order, the seller of the order, or admin/staff may see an invoice.
+     */
+    private function authorizeOrderAccess(Order $order): void
+    {
+        $user = auth()->user();
+        abort_unless($user && (
+            in_array($user->user_type, ['admin', 'staff'], true)
+            || (int) $order->user_id === (int) $user->id
+            || (int) $order->seller_id === (int) $user->id
+        ), 404);
     }
 }

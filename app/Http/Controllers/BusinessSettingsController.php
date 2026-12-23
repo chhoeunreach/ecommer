@@ -704,6 +704,10 @@ class BusinessSettingsController extends Controller
 
     public function import_data(Request $request)
     {
+        // This replaces the whole database with demo data. Disabled unless explicitly enabled,
+        // and then only for the super admin (never staff).
+        abort_unless(config('security.allow_demo_import') && auth()->user()?->user_type === 'admin', 403);
+
         if (env("DEMO_MODE") == "On") {
             flash(translate('Demo data import will not work in demo site'))->error();
             return back();
