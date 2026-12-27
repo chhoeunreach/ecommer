@@ -9,7 +9,7 @@ php artisan config:cache
 # earlier one for name-based lookups), but route:cache's serialization step
 # rejects any duplicate name outright. Production's k8s deployment command
 # already only runs config:cache for the same reason -- kept in sync here.
-php artisan octane:start --server=roadrunner --host=127.0.0.1 --port=8000 --workers=4 &
+php artisan octane:start --server=roadrunner --host=127.0.0.1 --port=8000 --workers="${OCTANE_WORKERS:-4}" --max-requests="${OCTANE_MAX_REQUESTS:-500}" &
 OCTANE_PID=$!
 nginx -g 'daemon off;' &
 NGINX_PID=$!

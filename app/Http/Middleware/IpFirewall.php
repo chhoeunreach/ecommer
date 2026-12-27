@@ -49,7 +49,7 @@ class IpFirewall
             return $this->tooMany($request, max(1, $until->getTimestamp() - time()), true);
         }
 
-        if ($this->isSensitive($request)) {
+        if (config('security.automatic_ip_blocks', false) && $this->isSensitive($request)) {
             $cfg = config('security.sensitive');
             $count = $this->limiter->hit('secfw:s:' . $ip, $cfg['per_seconds']);
             if ($count > $cfg['max']) {
