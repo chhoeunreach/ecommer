@@ -24,7 +24,7 @@ class IpFirewallTest extends TestCase
     {
         parent::setUp();
         Cache::flush();
-        config(['security.enabled' => true]);
+        config(['security.enabled' => true, 'security.automatic_ip_blocks' => true, 'security.general.max' => 120, 'traffic.enabled' => false]);
 
         $this->logPath = storage_path('logs/security-test-' . uniqid() . '.log');
         config(['logging.channels.security' => ['driver' => 'single', 'path' => $this->logPath, 'level' => 'info']]);

@@ -15,6 +15,9 @@ class AppServiceProvider extends ServiceProvider
    */
   public function boot()
   {
+      foreach ([\App\Models\Category::class, \App\Models\CategoryTranslation::class, \App\Models\Upload::class] as $model) {
+          $model::observe(\App\Observers\PublicCatalogObserver::class);
+      }
       Schema::defaultStringLength(191);
       Paginator::useBootstrap();
   }

@@ -21,6 +21,9 @@ class SecurityHeaders
         }
 
         $headers = $response->headers;
+        if ($request->isSecure() && config('traffic.hsts_max_age', 0) > 0) {
+            $headers->set('Strict-Transport-Security', 'max-age='.(int) config('traffic.hsts_max_age'));
+        }
         if (! $headers->has('X-Frame-Options')) {
             $headers->set('X-Frame-Options', 'SAMEORIGIN');
         }

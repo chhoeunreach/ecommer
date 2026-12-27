@@ -577,10 +577,7 @@ class ProductController extends Controller
             ]);
 
         } catch (\Exception $e) {
-            \Log::error('Draft save failed: '.$e->getMessage(), [
-                'request' => $request->all(),
-                'trace' => $e->getTraceAsString()
-            ]);
+            \Log::error('Draft save failed', ['exception_class' => get_class($e)]);
 
             return response()->json([
                 'success' => false,

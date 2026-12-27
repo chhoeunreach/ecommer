@@ -19,6 +19,8 @@ return [
 
     'default' => env('CACHE_DRIVER', 'file'),
 
+    'limiter' => env('RATE_LIMIT_STORE', env('CACHE_DRIVER', 'file')),
+
     /*
     |--------------------------------------------------------------------------
     | Cache Stores

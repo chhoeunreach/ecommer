@@ -42,6 +42,10 @@ class Handler extends ExceptionHandler
 
     public function render($request, Throwable $e)
     {
+        if ($e instanceof \Illuminate\Contracts\Cache\LockTimeoutException) {
+            return response('Service temporarily busy. Please try again shortly.', 503, ['Retry-After' => '2', 'Cache-Control' => 'no-store']);
+        }
+
         if ($e instanceof Redirectingexception) {
             return redirect()->back();
         }

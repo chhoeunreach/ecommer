@@ -9,6 +9,7 @@ services:
       - .env
     environment:
       REDIS_HOST: redis
+      REDIS_QUEUE_RETRY_AFTER: 960
     extra_hosts:
       - "host.docker.internal:host-gateway"
     volumes:
@@ -30,11 +31,13 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    command: php artisan queue:work redis --queue=default --sleep=3 --tries=3 --timeout=900
+    command: php artisan queue:work redis --queue=default --sleep=3 --tries=3 --backoff=30 --timeout=900 --max-time=3600
+    stop_grace_period: 930s
     env_file:
       - .env
     environment:
       REDIS_HOST: redis
+      REDIS_QUEUE_RETRY_AFTER: 960
     extra_hosts:
       - "host.docker.internal:host-gateway"
     volumes:

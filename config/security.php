@@ -14,6 +14,7 @@ return [
 
     // Turn the whole firewall off without a deploy (rollback switch).
     'enabled' => env('SECURITY_FIREWALL_ENABLED', true),
+    'automatic_ip_blocks' => env('SECURITY_AUTOMATIC_IP_BLOCKS', false),
 
     /*
     | Sensitive endpoints: login, registration, password reset, OTP, coupon and
@@ -64,7 +65,7 @@ return [
     | until the minute is over. No long block.
     */
     'general' => [
-        'max' => (int) env('SECURITY_GENERAL_MAX', 120),
+        'max' => (int) env('SECURITY_GENERAL_MAX', 1200),
         'per_seconds' => 60,
     ],
 

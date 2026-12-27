@@ -61,7 +61,7 @@ return [
             'driver' => 'redis',
             'connection' => 'queue',
             'queue' => env('REDIS_QUEUE', 'default'),
-            'retry_after' => env('REDIS_QUEUE_RETRY_AFTER', 120),
+            'retry_after' => env('REDIS_QUEUE_RETRY_AFTER', 960),
             'block_for' => env('REDIS_QUEUE_BLOCK_FOR', 5),
         ],
 

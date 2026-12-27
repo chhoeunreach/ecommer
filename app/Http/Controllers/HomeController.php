@@ -64,10 +64,10 @@ class HomeController extends Controller
     public function index()
     {
         $lang = get_system_language() ? get_system_language()->code : null;
-        $featured_categories = Cache::rememberForever('featured_categories', function () {
+        $featured_categories = app(\App\Services\Performance\PublicCatalogCache::class)->remember('featured_categories', function () {
             return Category::with('bannerImage')->where('featured', 1)->get();
         });
-        $hot_categories = Cache::rememberForever('hot_categories', function () {
+        $hot_categories = app(\App\Services\Performance\PublicCatalogCache::class)->remember('hot_categories', function () {
             return Category::with('bannerImage')->where('hot_category', '1')->get();
         });
 
@@ -105,7 +105,8 @@ class HomeController extends Controller
 
     public function load_newest_product_section(Request $request)
     {
-        $limit = $request->limit ?? 12;
+        $request->validate(['limit' => 'sometimes|integer|min:1|max:48', 'page' => 'sometimes|integer|min:1|max:1000']);
+        $limit = (int) ($request->limit ?? 12);
 
         if ($request->has('page') && is_numeric($request->page)) {
 
