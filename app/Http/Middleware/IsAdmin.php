@@ -18,7 +18,7 @@ class IsAdmin
     public function handle($request, Closure $next)
     {
         if (Auth::check() && (Auth::user()->user_type == 'admin' || Auth::user()->user_type == 'staff')) {
-            if (TwoFactor::enforced()) {
+            if (Auth::user()->user_type == 'staff' && TwoFactor::enforced()) {
                 $twoFactor = app(TwoFactor::class);
                 $user = Auth::user();
                 if (! $twoFactor->passed($user)) {
