@@ -49,9 +49,18 @@ class TwoFactorTest extends TestCase
         return app(Google2FA::class)->getCurrentOtp($secret);
     }
 
-    public function test_admin_without_2fa_is_sent_to_setup(): void
+    public function test_admin_without_2fa_can_access_dashboard_without_a_code(): void
     {
-        $this->actingAs($this->makeUser('admin'))->get('/admin')->assertRedirect(route('admin.2fa.setup'));
+        $this->actingAs($this->makeUser('admin'))->get('/admin')->assertOk();
+    }
+
+    public function test_enrolled_admin_can_access_dashboard_without_a_code(): void
+    {
+        $admin = $this->makeUser('admin');
+        $this->enrol($admin);
+
+        $this->actingAs($admin)->get('/admin')->assertOk();
+        $this->assertFalse(app(TwoFactor::class)->passed($admin));
     }
 
     public function test_staff_is_also_forced(): void
@@ -83,9 +92,9 @@ class TwoFactorTest extends TestCase
         $this->get('/admin')->assertOk();
     }
 
-    public function test_enrolled_admin_must_pass_challenge_after_login(): void
+    public function test_enrolled_staff_must_pass_challenge_after_login(): void
     {
-        $admin = $this->makeUser('admin');
+        $admin = $this->makeUser('staff');
         [$secret] = $this->enrol($admin);
 
         $this->actingAs($admin)->get('/admin')->assertRedirect(route('admin.2fa.challenge'));
